@@ -13,18 +13,17 @@ export function Accountants() {
   return (
     <section data-section="accountants" aria-labelledby="contadores-title" className="bg-canvas py-section">
       <Container>
-        <div className="card-hover grid gap-10 rounded-[2rem] border border-accent/40 bg-surface-2 p-6 sm:p-10 lg:grid-cols-2 lg:gap-16 lg:p-14">
+        <div className="card-hover grid gap-5 rounded-[2rem] border border-accent/40 bg-surface-2 p-6 sm:p-8 lg:grid-cols-2 lg:gap-12 lg:p-10">
           <div>
             {/* accent-text: naranja legible como texto (en claro es #B45309) */}
             <p className="text-sm font-bold tracking-wide text-accent-text uppercase">{accountants.eyebrow}</p>
             <h2 id="contadores-title" className="mt-3 text-3xl font-bold tracking-tight text-fg sm:text-4xl">
               {accountants.title}
             </h2>
-            <p className="mt-5 text-lg leading-relaxed text-fg-2">{accountants.body}</p>
           </div>
 
           <div className="flex flex-col justify-center">
-            <ul className="space-y-4">
+            <ul className="space-y-3">
               {accountants.reasons.map((reason) => (
                 <li key={reason} className="flex gap-3">
                   {/* on-ok: contraste del check sobre el verde en cada tema */}
@@ -35,7 +34,7 @@ export function Accountants() {
                 </li>
               ))}
             </ul>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Button href={accountants.cta.href} variant="secondary" size="md" cta="accountant">
                 {accountants.cta.label}
               </Button>

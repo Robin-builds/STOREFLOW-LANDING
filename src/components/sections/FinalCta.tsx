@@ -17,7 +17,7 @@ export function FinalCta() {
       <Container>
         <div
           data-theme="dark"
-          className="relative isolate overflow-hidden rounded-[2rem] bg-brand-ink px-6 py-14 text-center sm:px-12 sm:py-20"
+          className="relative isolate overflow-hidden rounded-[2rem] bg-brand-ink px-6 py-9 text-center sm:px-12 sm:py-12"
         >
           {/* Brillos de marca decorativos: cian arriba, naranja abajo */}
           <div
@@ -35,13 +35,12 @@ export function FinalCta() {
           >
             {finalCta.title}
           </h2>
-          <p className="mx-auto mt-5 max-w-xl text-lg text-fg-2">{finalCta.subtitle}</p>
-          <div className="mt-9 flex justify-center">
+          <div className="mt-6 flex justify-center">
             <Button href={finalCta.cta.href} size="lg" cta="install">
               {finalCta.cta.label}
             </Button>
           </div>
-          <p className="mt-5 text-sm text-fg-3">{finalCta.note}</p>
+          <p className="mt-4 text-sm text-fg-3">{finalCta.note}</p>
         </div>
       </Container>
     </section>

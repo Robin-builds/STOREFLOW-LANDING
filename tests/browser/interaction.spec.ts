@@ -29,20 +29,6 @@ test("SC-009 [FR-009] los indicadores cambian de pantalla con teclado", async ({
   await expect(page.locator('[data-slide="2"]')).toBeVisible();
 });
 
-test("SC-009 [FR-009] el tema cambia con teclado y se recuerda", async ({ page }) => {
-  await page.goto("/");
-  const html = page.locator("html");
-  await expect(html).toHaveAttribute("data-theme", "light");
-  const toggle = page.locator('[data-section="header"]').getByRole("button", { name: "Modo oscuro" });
-  // aria-pressed aparece al hidratar: antes de eso el botón no responde
-  await expect(toggle).toHaveAttribute("aria-pressed", "false");
-  await toggle.focus();
-  await page.keyboard.press("Space");
-  await expect(html).toHaveAttribute("data-theme", "dark");
-  await page.reload();
-  await expect(html).toHaveAttribute("data-theme", "dark");
-});
-
 test("SC-009 [FR-009] el enlace de salto es el primer foco y lleva al contenido", async ({ page }) => {
   await page.goto("/");
   await page.keyboard.press("Tab");

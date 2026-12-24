@@ -14,7 +14,7 @@ export function Faq() {
         {faq.items.map((item) => (
           <details key={item.question} className="group">
             {/* list-none + marcador webkit oculto: se reemplaza por el ícono +/- propio */}
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-left text-lg font-semibold text-fg [&::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-3.5 text-left text-lg font-semibold text-fg [&::-webkit-details-marker]:hidden">
               {item.question}
               <span
                 aria-hidden="true"
@@ -26,7 +26,7 @@ export function Faq() {
               </span>
             </summary>
             {/* muted-2 y no text-3: sobre surface-2 en claro text-3 queda bajo AA */}
-            <p className="pr-12 pb-6 leading-relaxed text-muted-2">{item.answer}
+            <p className="pr-12 pb-5 leading-relaxed text-muted-2">{item.answer}
               {item.link && (
                 <>
                   {" "}

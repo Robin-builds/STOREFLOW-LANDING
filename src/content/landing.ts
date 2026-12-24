@@ -32,6 +32,8 @@ export type IconName =
 
 export type Cta = { label: string; href: string };
 export type Item = { icon: IconName; title: string; description: string };
+// Un dolor y el resultado que lo resuelve: no se pueden mostrar ni ordenar por separado
+export type Pair = { pain: Item; result: Item };
 // link: enlace opcional al final de la respuesta
 export type Faq = { question: string; answer: string; link?: Cta };
 export type Testimonio = { quote: string; name: string; business: string };
@@ -107,7 +109,6 @@ export const landing = {
     step: "Paso",
     home: "Almaceo, ir al inicio",
     skip: "Saltar al contenido",
-    themeToggle: "Modo oscuro",
   },
 
   nav: {
@@ -117,7 +118,7 @@ export const landing = {
   },
 
   hero: {
-    eyebrow: "Inventario para negocios con bodega",
+    eyebrow: "Adiós al cuaderno y a la planilla",
     title: "Deja de adivinar cuánto stock te queda",
     subtitle:
       "Anota lo que entra y lo que sale desde tu celular, con o sin señal. Almaceo lleva la cuenta y te muestra qué está por acabarse.",
@@ -191,100 +192,81 @@ export const landing = {
   credibility: {
     title: "Lo que puedes esperar de Almaceo",
     items: [
-      {
-        icon: "offline",
-        title: "Con o sin señal",
-        description: "Anota en la bodega aunque no llegue internet.",
-      },
-      {
-        icon: "scan",
-        title: "La cámara es tu lector de códigos",
-        description: "Escanea códigos de barras y QR con el celular.",
-      },
-      {
-        icon: "history",
-        title: "El historial no se edita",
-        description: "Cada movimiento queda anotado con su fecha y nadie puede editarlo.",
-      },
-      {
-        icon: "flag",
-        title: "Hecho en Chile",
-        description: "Pensado para pymes chilenas.",
-      },
-    ] satisfies Item[],
+      { icon: "offline", title: "Con o sin señal" },
+      { icon: "scan", title: "La cámara es tu lector de códigos" },
+      { icon: "history", title: "El historial no se edita" },
+      { icon: "flag", title: "Hecho en Chile" },
+    ] satisfies Omit<Item, "description">[],
   },
 
-  // Tres dolores y tres resultados, emparejados por posición (spec 005, FR-002)
+  // Cada dolor con su resultado, en orden (spec 006, FR-004)
   problems: {
     title: "¿Cuánto te cuesta no saber?",
-    intro: "Pasa cuando el stock se lleva de memoria, en un cuaderno o en una planilla.",
+    intro: "Con Almaceo lo sabes",
     items: [
       {
-        icon: "warehouse",
-        title: "«¿Queda?»",
-        description: "Y hay que ir a la bodega a mirar.",
+        pain: {
+          icon: "warehouse",
+          title: "«¿Queda?»",
+          description: "Y hay que ir a la bodega a mirar.",
+        },
+        result: {
+          icon: "warehouse",
+          title: "Cuánto tienes.",
+          description: "Cada entrada suma y cada salida resta. El stock se calcula solo.",
+        },
       },
       {
-        icon: "alert",
-        title: "Se acabó y no sabías.",
-        description: "Te enteras cuando el cliente ya se fue.",
+        pain: {
+          icon: "alert",
+          title: "Se acabó y no sabías.",
+          description: "Te enteras cuando el cliente ya se fue.",
+        },
+        result: {
+          icon: "alert",
+          title: "Qué reponer.",
+          description: "Pones un mínimo por producto y ves cuáles quedaron por debajo.",
+        },
       },
       {
-        icon: "trend-down",
-        title: "Falta mercadería.",
-        description: "Nadie recuerda cuándo salió ni por qué.",
+        pain: {
+          icon: "trend-down",
+          title: "Falta mercadería.",
+          description: "Nadie recuerda cuándo salió ni por qué.",
+        },
+        result: {
+          icon: "history",
+          title: "Qué pasó.",
+          description: "Cada salida queda en el historial con su fecha y su motivo.",
+        },
       },
-    ] satisfies Item[],
-  },
-
-  benefits: {
-    title: "Con Almaceo lo sabes",
-    intro: "Tres respuestas en tu celular, cuando las necesitas.",
-    items: [
-      {
-        icon: "warehouse",
-        title: "Cuánto tienes.",
-        description: "Cada entrada suma y cada salida resta. El stock se calcula solo.",
-      },
-      {
-        icon: "alert",
-        title: "Qué reponer.",
-        description: "Pones un mínimo por producto y ves cuáles quedaron por debajo.",
-      },
-      {
-        icon: "history",
-        title: "Qué pasó.",
-        description: "Cada salida queda en el historial con su fecha y su motivo.",
-      },
-    ] satisfies Item[],
+    ] satisfies Pair[],
   },
 
   howItWorks: {
     id: "como-funciona",
     title: "Cómo funciona",
-    intro: "Tres pasos y estás anotando.",
     steps: [
       {
         icon: "users",
         title: "Crea tu cuenta",
-        description: "Descarga la app, regístrate y ponle nombre a tu negocio. Tu primera bodega queda lista.",
+        description: "Descarga la app y ponle nombre a tu negocio.",
       },
       {
         icon: "scan",
         title: "Carga tus productos con la cámara",
-        description: "Apunta al código de barras o QR de cada producto y agrégalo. La linterna ayuda si hay poca luz.",
+        description: "Apunta al código de barras o QR.",
       },
       {
         icon: "history",
         title: "Anota lo que entra y lo que sale",
-        description: "Cuando llega o sale mercadería, la anotas en segundos y el stock se ajusta.",
+        description: "El stock se ajusta solo.",
       },
     ] satisfies Item[],
   },
 
   useCases: {
-    title: "Hecho para negocios con bodega",
-    intro: "Si mueves mercadería física, Almaceo te sirve.",
+    title: "Así se usa en tu rubro",
     // pillar: resultado que sostiene cada caso (1 cuánto tienes, 2 qué reponer, 3 qué pasó)
     items: [
       {
@@ -317,7 +299,6 @@ export const landing = {
   accountants: {
     eyebrow: "Para contadores",
     title: "Tus clientes pueden llegar a fin de mes con el inventario anotado",
-    body: "Cuando el inventario vive en un cuaderno, cerrar el mes es adivinar. Con Almaceo cada movimiento queda anotado y el stock sale de los movimientos, no de la memoria.",
     reasons: [
       "Entradas y salidas anotadas con su fecha, sin poder editarlas.",
       "Stock calculado a partir de los movimientos, no anotado a mano.",
@@ -377,7 +358,6 @@ export const landing = {
 
   finalCta: {
     title: "Parte hoy con tu primer producto",
-    subtitle: "Instala Almaceo en tu celular Android y anota tu primer movimiento hoy.",
     cta: ctaPrincipal,
     note: "Gratis para siempre con 1 bodega · Disponible en Google Play",
   },
@@ -389,6 +369,5 @@ export const landing = {
     contactLabel: "Contacto",
     privacyLabel: "Política de privacidad",
     loginLabel: "Ingresar",
-    themeLabel: "Tema",
   },
 };

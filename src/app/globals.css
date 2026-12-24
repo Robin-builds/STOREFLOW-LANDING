@@ -55,43 +55,13 @@
   --elev-phone: 0 2px 4px rgb(0 0 0 / 0.4), 0 40px 80px -24px rgb(0 0 0 / 0.7);
 }
 
-/* ---------- Tema claro: elegido manualmente ---------- */
-[data-theme="light"] {
-  color-scheme: light;
-  --bg-top: #ffffff;
-  --bg-mid: #f8fafc;
-  --bg-bottom: #f1f5f9;
-  --surface: #ffffff;
-  --surface-2: #f1f5f9;
-  --border: #e2e8f0;
-  --text-1: #0f172a;
-  --text-2: #475569;
-  --text-3: #64748b;
-  /* text-3 sobre #F1F5F9 da 4.34:1 (< AA); sobre surface-2/bg-bottom se usa text-2 (7.2:1) */
-  --text-muted-on-2: #475569;
-  --primary: #0e7490;
-  --primary-hover: #155e75;
-  --on-primary: #ffffff;
-  --link: #0e7490;
-  --accent: #f0921e;
-  --accent-text: #b45309;
-  --danger: #dc2626;
-  --ok: #047857;
-  --on-ok: #ffffff;
-  --wordmark-store: var(--brand-ink);
-  --wordmark-ceo: #b45309;
-  --elev-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px -12px rgb(15 23 42 / 0.12);
-  --elev-card-hover: 0 2px 4px rgb(15 23 42 / 0.06), 0 16px 32px -12px rgb(15 23 42 / 0.2);
-  --elev-phone: 0 2px 4px rgb(15 23 42 / 0.08), 0 40px 80px -24px rgb(15 23 42 / 0.35);
-}
-
 /*
- * ---------- Tema claro sin JavaScript ----------
- * Si el script del <head> no corre, <html> no tiene data-theme: se sigue al sistema.
- * Mismos valores que [data-theme="light"]; mantener ambos bloques sincronizados.
+ * ---------- Tema claro ----------
+ * El tema lo decide solo la configuración del dispositivo (spec 006): no hay botón ni script.
+ * El bloque de cierre lleva data-theme="dark" y se mantiene oscuro.
  */
 @media (prefers-color-scheme: light) {
-  :root:not([data-theme]) {
+  :root {
     color-scheme: light;
     --bg-top: #ffffff;
     --bg-mid: #f8fafc;
@@ -164,7 +134,7 @@
   --radius-card: 1rem;
 
   /* Espaciado vertical de secciones: crece con el viewport, sin saltos entre breakpoints */
-  --spacing-section: clamp(4rem, 9vw, 7rem);
+  --spacing-section: clamp(2.5rem, 4vw, 3.5rem);
 }
 
 @layer base {
@@ -203,15 +173,6 @@
   .header-glass {
     background-color: color-mix(in srgb, var(--surface) 95%, transparent);
   }
-}
-
-/*
- * Íconos del selector de tema: se muestran por CSS según el tema activo, sin depender
- * del estado de React (evita parpadeo al hidratar). En oscuro se ve el sol (pasar a claro).
- */
-[data-theme="light"] .theme-icon-sun,
-:root:not([data-theme="light"]) .theme-icon-moon {
-  display: none;
 }
 
 /*
@@ -255,23 +216,17 @@
 
 /*
  * Capturas por tema: solo se usan cuando existe el par "x.png" / "x-oscuro.png".
- * Misma lógica que los tokens: data-theme manda; sin él, se sigue al sistema (oscuro por defecto).
+ * Misma lógica que los tokens: siguen la configuración del dispositivo.
  * Con loading="lazy", la versión en display:none no se descarga.
  */
 .screen-dark {
   display: none;
 }
-[data-theme="dark"] .screen-dark {
-  display: block;
-}
-[data-theme="dark"] .screen-light {
-  display: none;
-}
 @media not (prefers-color-scheme: light) {
-  :root:not([data-theme]) .screen-dark {
+  .screen-dark {
     display: block;
   }
-  :root:not([data-theme]) .screen-light {
+  .screen-light {
     display: none;
   }
 }
@@ -314,7 +269,7 @@
   box-shadow: var(--elev-card-hover);
 }
 .card-ghost.card-hover:has(:focus-visible) {
-  /* --card-lit-bg lo fija la sección cuando su fondo ya es surface (Beneficios) */
+  /* --card-lit-bg lo fija la sección cuando su fondo ya es surface */
   background-color: var(--card-lit-bg, var(--surface));
 }
 .card-hover:has(:focus-visible) .card-icon {
@@ -331,7 +286,7 @@
     background-color: var(--card-lit-bg, var(--surface));
   }
   /* El ícono reacciona al pasar por cualquier parte de la tarjeta, no solo por el ícono.
-     En Problemas pasa de naranja a primario: acento con ícono claro no llega a 3:1. */
+  */
   .card-hover:hover .card-icon {
     background-color: var(--primary);
     color: var(--on-primary);
@@ -386,7 +341,7 @@ details[open] .faq-toggle {
   }
 }
 
-/* Con movimiento reducido: sin transiciones ni animaciones (el cambio de tema es instantáneo) */
+/* Con movimiento reducido: sin transiciones ni animaciones */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

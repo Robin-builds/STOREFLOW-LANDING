@@ -1,5 +1,6 @@
 /*
- * Verificador de la spec 005 (contrato: specs/005-landing-almaceo/contracts/verification.md).
+ * Verificador de las specs 005 y 006 (contratos: specs/005-landing-almaceo/contracts/verification.md
+ * y specs/006-compact-landing/contracts/compact-page.md). Los FR de la 006 llevan el prefijo "006/".
  * Compila, arranca `next start`, revisa el HTML real y comprueba que cada FR tenga prueba.
  *
  *   npm run verify               todo; es el único resultado válido para fusionar a main
@@ -16,6 +17,7 @@ import { URLS, landing } from "../src/content/landing.ts";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SPEC = path.join(ROOT, "specs/005-landing-almaceo");
+const SPEC_006 = path.join(ROOT, "specs/006-compact-landing");
 const NEXT = path.join(ROOT, "node_modules/next/dist/bin/next");
 const LOCAL = process.argv.includes("--local");
 const read = (...p) => fs.readFileSync(path.join(...p), "utf8").replace(/\r\n/g, "\n");
@@ -28,7 +30,7 @@ const PLAY = "https://play.google.com/store/apps/details?id=cl.almaceo.app";
 const DASHBOARD = "https://almaceo.cl/dashboard";
 const PLANS = "https://almaceo.cl/planes";
 const WHATSAPP = "https://wa.me/56957596588";
-const SECTIONS = ["header", "hero", "credibility", "problems", "benefits", "how", "usecases", "accountants", "faq", "final", "footer"];
+const SECTIONS = ["header", "hero", "credibility", "problems", "how", "usecases", "accountants", "faq", "final", "footer"];
 const PAINS = ["«¿Queda?»", "Se acabó y no sabías.", "Falta mercadería."];
 const RESULTS = [["Cuánto tienes.", "stock"], ["Qué reponer.", "mínimo"], ["Qué pasó.", "historial"]];
 const SECTORS = [
@@ -36,6 +38,12 @@ const SECTORS = [
   ["1", "Ferretería", "Escanea el código en vez de buscar entre nombres parecidos."],
   ["3", "Distribuidora", "Cada despacho queda anotado con su fecha y su motivo."],
   ["1", "Bodega", "Registra al fondo de la bodega, aunque no llegue la señal."],
+];
+// Pares de la spec 006: cada dolor con su resultado
+const PAIRS = [
+  ["«¿Queda?» Y hay que ir a la bodega a mirar.", "Cuánto tienes. Cada entrada suma y cada salida resta. El stock se calcula solo."],
+  ["Se acabó y no sabías. Te enteras cuando el cliente ya se fue.", "Qué reponer. Pones un mínimo por producto y ves cuáles quedaron por debajo."],
+  ["Falta mercadería. Nadie recuerda cuándo salió ni por qué.", "Qué pasó. Cada salida queda en el historial con su fecha y su motivo."],
 ];
 const SCREENS = ["productos", "escanear", "registrar-salida", "stock-bajo", "historial-movimientos"];
 const OLD_BRANDS = /store\s?flow|stock\s?flow|almacea/i;
@@ -176,6 +184,11 @@ async function runChecks(port) {
       title: text(elements(li.html, "h3")[0]?.html ?? ""),
       description: text(elements(li.html, "p")[0]?.html ?? ""),
     }));
+  const pairs = () =>
+    elements(section("problems"), "li").map((li) => {
+      const part = (name) => text(elements(li.html, "div", (t) => t.includes(`${name}=`))[0]?.html ?? "");
+      return { pillar: attr(li.open, "data-pillar"), pain: part("data-pain"), result: part("data-result") };
+    });
   // Lo que lee una persona o un buscador: texto, alt, aria-label, título y metadatos
   const readable = [
     ...chunks(html),
@@ -191,14 +204,14 @@ async function runChecks(port) {
   });
 
   await check("SC-002", ["FR-002"], () => {
-    const pains = cards("problems");
-    const gains = cards("benefits");
-    assert.deepEqual(pains.map((c) => c.title), PAINS);
-    assert.deepEqual(gains.map((c) => c.title), RESULTS.map(([t]) => t));
-    assert.deepEqual(pains.map((c) => c.pillar), ["1", "2", "3"]);
-    assert.deepEqual(gains.map((c) => c.pillar), ["1", "2", "3"]);
-    RESULTS.forEach(([, word], i) =>
-      assert.ok(gains[i].description.includes(word), `el resultado ${i + 1} no nombra su función ("${word}")`));
+    const found = pairs();
+    assert.deepEqual(found.map((p) => p.pillar), ["1", "2", "3"]);
+    found.forEach((p, i) => {
+      assert.ok(p.pain.startsWith(PAINS[i]), `dolor ${i + 1}: ${p.pain}`);
+      const [title, word] = RESULTS[i];
+      assert.ok(p.result.startsWith(title), `resultado ${i + 1}: ${p.result}`);
+      assert.ok(p.result.includes(word), `el resultado ${i + 1} no nombra su función ("${word}")`);
+    });
   });
 
   await check("SC-004", ["FR-004"], () => {
@@ -238,7 +251,7 @@ async function runChecks(port) {
     if (landing.testimonials.items.length > 0) expected.splice(expected.indexOf("faq"), 0, "testimonials");
     assert.deepEqual(order, expected);
     const controls = elements(section("header"), "a|button").map((c) => attr(c.open, "aria-label") ?? text(c.html));
-    const wanted = [/^Almaceo/, /^Ingresar/, /^Modo oscuro$/, /^Pruébala gratis/];
+    const wanted = [/^Almaceo/, /^Ingresar/, /^Pruébala gratis/];
     assert.equal(controls.length, wanted.length, `el encabezado tiene: ${controls.join(", ")}`);
     wanted.forEach((re, i) => assert.match(controls[i], re));
   });
@@ -310,6 +323,26 @@ async function runChecks(port) {
     assert.equal((await get(port, "/", site)).status, 200, "la dirección nueva no debe redirigir");
   });
 
+  await check("006 SC-003", ["006/FR-003"], () => {
+    const count = (name, tag) => elements(section(name), tag).length;
+    assert.deepEqual(
+      { pares: count("problems", "li"), pasos: count("how", "li"), rubros: count("usecases", "li"), credibilidad: count("credibility", "li"), razones: count("accountants", "li"), preguntas: count("faq", "details"), instalar: cta("install").length },
+      { pares: 3, pasos: 3, rubros: 4, credibilidad: 4, razones: 3, preguntas: 7, instalar: 3 });
+  });
+  await check("006 SC-004", ["006/FR-004"], () => {
+    assert.deepEqual(pairs().map((p) => [p.pain, p.result]), PAIRS);
+  });
+  await check("006 SC-007", ["006/FR-007", "006/FR-008"], () => {
+    assert.equal(text(elements(section("hero"), "p")[0].html), "Adiós al cuaderno y a la planilla");
+    assert.equal(text(elements(section("usecases"), "h2")[0].html), "Así se usa en tu rubro");
+    assert.deepEqual(chunks(body).filter((t) => /negocios con bodega/i.test(t)), []);
+  });
+  await check("006 SC-008", ["006/FR-009", "006/FR-011"], () => {
+    const themed = elements(body, "button").filter((b) => /oscuro|claro|tema/i.test(`${b.open} ${text(b.html)}`));
+    assert.equal(themed.length, 0, "hay un control de tema");
+    assert.equal(elements(section("header"), "a|button").length, 3, "el encabezado debe tener logo, Ingresar y Pruébala gratis");
+  });
+
   await check("US-3", [], () => {
     assert.deepEqual(cards("usecases").map((c) => [c.pillar, c.title, c.description]), SECTORS);
   });
@@ -320,26 +353,28 @@ async function runBrowserTests() {
   if (!fs.existsSync(path.join(ROOT, "playwright.config.ts"))) return;
   const dir = path.join(ROOT, "tests/browser");
   const source = fs.readdirSync(dir).filter((f) => f.endsWith(".spec.ts")).map((f) => read(dir, f)).join("\n");
-  const frs = [...new Set([...source.matchAll(/\[(FR-\d{3})\]/g)].map((m) => m[1]))];
-  await check("SC-009 y SC-017 (navegador)", frs, () => {
+  const frs = [...new Set([...source.matchAll(/\[((?:006\/)?FR-\d{3})\]/g)].map((m) => m[1]))];
+  await check("Pruebas de navegador", frs, () => {
     const run = spawnSync(process.execPath, [path.join(ROOT, "node_modules/@playwright/test/cli.js"), "test"], { cwd: ROOT, encoding: "utf8" });
     assert.equal(run.status, 0, `Playwright falló:\n${run.stdout}\n${run.stderr}`);
   });
 }
 
-/** Cada fila manual necesita fecha, y cada FR de la spec, alguna prueba (research R5). */
-async function checkTraceability() {
-  const rows = read(SPEC, "manual-review.md")
+/** Cada fila manual necesita fecha, y cada FR de cada spec, alguna prueba (research R5). */
+async function checkTraceability(dir, prefix) {
+  const rows = read(dir, "manual-review.md")
     .split("\n")
     .filter((l) => /^\| (SC|US)-/.test(l))
     .map((l) => l.split("|").slice(1, -1).map((c) => c.trim()));
   for (const [id, frs, date] of rows) {
-    await check(`Manual ${id}`, [], () => assert.match(date, /^\d{4}-\d{2}-\d{2}$/, "sin fecha en manual-review.md"), { external: true });
-    if (/^\d{4}-\d{2}-\d{2}$/.test(date)) for (const fr of frs.match(/FR-\d{3}/g) ?? []) covered.add(fr);
+    await check(`${prefix && "006 "}Manual ${id}`, [], () => assert.match(date, /^\d{4}-\d{2}-\d{2}$/, "sin fecha en manual-review.md"), { external: true });
+    if (/^\d{4}-\d{2}-\d{2}$/.test(date)) for (const fr of frs.match(/FR-\d{3}/g) ?? []) covered.add(prefix + fr);
   }
-  const all = [...new Set(read(SPEC, "spec.md").match(/FR-\d{3}/g))].sort();
+  // Solo las definiciones ("**FR-001**:"): una spec puede citar los FR de otra
+  const all = [...read(dir, "spec.md").matchAll(/\*\*(FR-\d{3})\*\*:/g)].map((m) => prefix + m[1]).sort();
+  assert.ok(all.length > 0, `no se leyó ningún FR en ${dir}`);
   const missing = all.filter((fr) => !covered.has(fr));
-  await check("Trazabilidad", [], () => assert.equal(missing.length, 0, `FR sin cubrir: ${missing.join(", ")}`), { external: true });
+  await check(`${prefix && "006 "}Trazabilidad (${all.length} FR)`, [], () => assert.equal(missing.length, 0, `FR sin cubrir: ${missing.join(", ")}`), { external: true });
 }
 
 /* ---------- Ejecución ---------- */
@@ -364,7 +399,12 @@ try {
   server.kill();
 }
 await runBrowserTests();
-await checkTraceability();
+await check("006 SC-010", ["006/FR-012"], () => {
+  const broken = results.filter((r) => r.state === "falla" && !r.id.startsWith("006")).map((r) => r.id);
+  assert.deepEqual(broken, [], `la spec 005 dejó de cumplirse: ${broken.join(", ")}`);
+});
+await checkTraceability(SPEC, "");
+await checkTraceability(SPEC_006, "006/");
 
 const MARK = { ok: "✓", falla: "✗", pendiente: "…" };
 for (const r of results) console.log(`${MARK[r.state]} ${r.id}${r.frs.length ? ` [${r.frs.join(", ")}]` : ""}${r.detail ? `\n    ${r.detail.split("\n").slice(0, 25).join("\n    ")}` : ""}`);

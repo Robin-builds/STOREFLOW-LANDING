@@ -1,7 +1,6 @@
 import { URLS, landing } from "@/content/landing";
 import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/ui/Logo";
-import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 // Año calculado al construir la página (es estática). Fuera del render para mantener
 // el componente puro; se actualiza en cada deploy.
@@ -22,36 +21,28 @@ export function Footer() {
 
   return (
     <footer data-section="footer" className="bg-deep">
-      <Container className="flex flex-col gap-8 py-12 sm:flex-row sm:items-start sm:justify-between">
+      <Container className="flex flex-col gap-4 py-7 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <Logo size="footer" />
-          <p className="mt-3 max-w-xs text-sm text-muted-2">{footer.tagline}</p>
+          <p className="mt-2 max-w-xs text-sm text-muted-2">{footer.tagline}</p>
         </div>
 
-        <div className="flex flex-col gap-6 sm:items-end">
-          <nav aria-label={footer.navLabel}>
-            <ul className="flex flex-col gap-3 text-sm sm:items-end">
-              {links.map((link) => (
-                <li key={link.label}>
-                  <a href={link.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                    {link.label}
-                    <span className="sr-only"> {a11y.newTab}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          {/* Selector de tema: en móvil es el único acceso (el header lo oculta bajo 640px) */}
-          <div className="flex items-center gap-3 text-sm text-muted-2">
-            <span aria-hidden="true">{footer.themeLabel}</span>
-            <ThemeToggle />
-          </div>
-        </div>
+        <nav aria-label={footer.navLabel}>
+          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            {links.map((link) => (
+              <li key={link.label}>
+                <a href={link.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                  {link.label}
+                  <span className="sr-only"> {a11y.newTab}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </Container>
 
       <div className="border-t border-line">
-        <Container className="flex flex-col gap-2 py-6 text-sm text-muted-2 sm:flex-row sm:justify-between">
+        <Container className="flex flex-wrap justify-between gap-x-6 py-4 text-sm text-muted-2">
           <p>{footer.byline}</p>
           <p>© {BUILD_YEAR}</p>
         </Container>
