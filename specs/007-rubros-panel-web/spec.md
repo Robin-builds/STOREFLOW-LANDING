@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-23
 
-**Status**: Implementada. Falta la revisión del owner (SC-010)
+**Status**: Implementada y revisada por el owner
 
 **Input**: "Me gusta 'Así se usa en tu rubro', extiéndelo; quita 'Para contadores', no me interesa; el botón 'Ingresar' debe llevar al sitio web; recuerda la carga masiva y la descarga web, disponibles también."
 

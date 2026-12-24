@@ -99,7 +99,7 @@ Reglas comunes:
 - [X] T020 Comprobar SC-002 y registrarlo en `specs/007-rubros-panel-web/manual-review.md`: que características, búsqueda por código, escaneo, salidas y stock mínimo no estén limitados en Free, según el código de la app y el catálogo de planes
 - [X] T021 Ejecutar Lighthouse móvil con `npx lighthouse` y registrarlo en `specs/007-rubros-panel-web/manual-review.md`: Performance ≥ 90, Accessibility ≥ 95, SEO ≥ 95
 - [X] T022 Dejar la versión nueva en http://localhost:3000, según `specs/007-rubros-panel-web/quickstart.md`
-- [ ] T023 **OWNER** Revisar los rubros y el bloque del panel web (SC-010, `specs/007-rubros-panel-web/manual-review.md`)
+- [X] T023 **OWNER** Revisar los rubros y el bloque del panel web (SC-010, `specs/007-rubros-panel-web/manual-review.md`)
 
 ---
 
