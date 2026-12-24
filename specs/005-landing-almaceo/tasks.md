@@ -138,9 +138,9 @@ Reglas comunes:
 - [X] T044 Validar en navegador, en claro y oscuro: contraste AA del wordmark en encabezado y pie, `/opengraph-image` con ALMACEO y el H1 nuevo, y la revisión visual de `specs/005-landing-almaceo/quickstart.md`, sección 4
 - [X] T045 Ejecutar Lighthouse móvil con `npx lighthouse` (pedir confirmación) y registrar los puntajes y el comando de SC-018 en `specs/005-landing-almaceo/manual-review.md`: Performance ≥ 90, Accessibility ≥ 95, SEO ≥ 95 (depende de T043)
 - [ ] T046 **OWNER** Completar las filas SC-003, SC-012, US-3, SC-013, SC-015 y SC-019 de `specs/005-landing-almaceo/manual-review.md`, con fecha y evidencia
-- [ ] T047 Falta solo Google Play. Al 2026-12-23 la prueba cerrada lleva 12 de los 14 días exigidos, con 12 testers; después hay que solicitar el acceso a producción y publicar. Privacidad (A-4) y dominio (A-3) resueltos en `specs/005-landing-almaceo/contracts/destinations-and-gates.md`
+- [ ] T047 Falta Google Play. Al 2026-12-23 la prueba cerrada lleva 12 de los 14 días exigidos, con 12 testers; después hay que solicitar el acceso a producción y publicar la app. Ese día, cambiar `URLS.install` en `src/content/landing.ts` por la ficha pública y volver a publicar (hoy abre WhatsApp)
 - [ ] T048 Ejecutar `npm run lint`, `npm run verify` completo (sin `--local`) y, si existe, `npm run test:browser`; todo sin fallos (depende de T042 a T047)
-- [ ] T049 Con la aprobación del owner y `conoce.almaceo.cl` ya respondiendo 200, fusionar `005-landing-almaceo` a `main`; comprobar en producción que `https://conoce.almaceo.cl` responde 200 y que la dirección antigua responde 308 hacia ella
+- [X] T049 Publicada el 2026-12-23 a pedido del owner: `https://conoce.almaceo.cl` responde 200 y la dirección antigua responde 308 hacia ella. El proyecto de Vercel está conectado a GitHub: cada cambio en `main` se publica solo
 
 ---
 
