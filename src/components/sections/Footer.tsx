@@ -14,7 +14,7 @@ export function Footer() {
 
   // Enlaces externos del pie; todos salen de URLS (Principio II)
   const links = [
-    { label: footer.loginLabel, href: URLS.dashboard },
+    { label: footer.loginLabel, href: URLS.website },
     { label: footer.contactLabel, href: URLS.whatsappGeneral },
     { label: footer.privacyLabel, href: URLS.privacyPolicy },
   ];

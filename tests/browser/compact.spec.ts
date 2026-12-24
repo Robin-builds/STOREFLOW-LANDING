@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 // Spec 006: página comprimida y sin botón de tema
 
 for (const [width, height] of [[360, 800], [390, 844], [768, 1024], [1366, 768], [1440, 900]]) {
-  test(`SC-001 [006/FR-001] máximo 7 pantallas a ${width}×${height}`, async ({ page }) => {
+  test(`SC-001 [006/FR-001] [007/FR-011] máximo 7 pantallas a ${width}×${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto("/");
     const total = await page.evaluate(() => document.documentElement.scrollHeight);
@@ -11,10 +11,10 @@ for (const [width, height] of [[360, 800], [390, 844], [768, 1024], [1366, 768],
   });
 }
 
-test("SC-002 [006/FR-002] máximo 420 palabras con las preguntas cerradas", async ({ page }) => {
+test("SC-002 [006/FR-002] [007/FR-011] máximo 480 palabras con las preguntas cerradas", async ({ page }) => {
   await page.goto("/");
   const words = await page.evaluate(() => document.querySelector("main")!.innerText.trim().split(/\s+/).length);
-  expect(words).toBeLessThanOrEqual(420);
+  expect(words).toBeLessThanOrEqual(480);
 });
 
 for (const width of [390, 1366]) {

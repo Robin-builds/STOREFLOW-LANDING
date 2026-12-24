@@ -17,17 +17,16 @@ export type IconName =
   | "scan"
   | "history"
   | "alert"
-  | "calendar"
   | "offline"
   | "users"
-  | "monitor"
-  | "shield"
   | "flag"
   | "store"
   | "tool"
   | "truck"
-  | "notebook"
-  | "check"
+  | "shirt"
+  | "gear"
+  | "upload"
+  | "download"
   | "trend-down";
 
 export type Cta = { label: string; href: string };
@@ -75,12 +74,11 @@ export const URLS = {
   // Ficha pública. scripts/gate-publish.mjs impide publicar mientras no abra sin sesión (FR-013).
   googlePlay: "https://play.google.com/store/apps/details?id=cl.almaceo.app",
   whatsappNumber: WHATSAPP_NUMBER,
-  whatsappContador: whatsappLink("Hola, soy contador y quiero saber más de Almaceo"),
   whatsappGeneral: whatsappLink("Hola, quiero saber más de Almaceo"),
   // Texto oficial, publicado desde el repo almaceo-legal. La guarda exige que responda (FR-017).
   privacyPolicy: "https://robin-builds.github.io/almaceo-legal/",
-  // Panel web, para quienes ya tienen cuenta
-  dashboard: "https://almaceo.cl/dashboard",
+  // Sitio web: destino de "Ingresar". Desde ahí se entra al panel.
+  website: "https://almaceo.cl",
   plans: "https://almaceo.cl/planes",
 } as const;
 
@@ -114,7 +112,7 @@ export const landing = {
   nav: {
     cta: ctaPrincipal,
     // Acceso utilitario para usuarios existentes: no es conversión (Principio II)
-    login: { label: "Ingresar", href: URLS.dashboard } satisfies Cta,
+    login: { label: "Ingresar", href: URLS.website } satisfies Cta,
   },
 
   hero: {
@@ -267,45 +265,71 @@ export const landing = {
 
   useCases: {
     title: "Así se usa en tu rubro",
-    // pillar: resultado que sostiene cada caso (1 cuánto tienes, 2 qué reponer, 3 qué pasó)
+    // pillar: resultado que sostiene cada caso (1 cuánto tienes, 2 qué reponer, 3 qué pasó).
+    // situation: una línea de máximo 34 caracteres, para que quepa a 360 px (spec 007).
+    // Solo funciones del plan gratis.
     items: [
       {
         pillar: 2,
         icon: "store",
         title: "Minimarket",
+        situation: "Repones productos todos los días.",
         description: "Revisa qué reponer antes de hacer el pedido.",
       },
       {
         pillar: 1,
         icon: "tool",
         title: "Ferretería",
+        situation: "Cientos de códigos en la lista.",
         description: "Escanea el código en vez de buscar entre nombres parecidos.",
       },
       {
         pillar: 3,
         icon: "truck",
         title: "Distribuidora",
+        situation: "Despachos que salen todo el día.",
         description: "Cada despacho queda anotado con su fecha y su motivo.",
       },
       {
         pillar: 1,
         icon: "warehouse",
         title: "Bodega",
+        situation: "El celular pierde señal adentro.",
         description: "Registra al fondo de la bodega, aunque no llegue la señal.",
       },
-    ] satisfies (Item & { pillar: 1 | 2 | 3 })[],
+      {
+        pillar: 1,
+        icon: "shirt",
+        title: "Tienda de ropa",
+        situation: "Un modelo en muchas tallas.",
+        description: "Crea características como talla y color, y mira cuánto queda.",
+      },
+      {
+        pillar: 1,
+        icon: "gear",
+        title: "Repuestos",
+        situation: "Piezas casi iguales entre sí.",
+        description: "Busca por código o escanéalo, y responde si queda.",
+      },
+    ] satisfies (Item & { pillar: 1 | 2 | 3; situation: string })[],
   },
 
-  accountants: {
-    eyebrow: "Para contadores",
-    title: "Tus clientes pueden llegar a fin de mes con el inventario anotado",
-    reasons: [
-      "Entradas y salidas anotadas con su fecha, sin poder editarlas.",
-      "Stock calculado a partir de los movimientos, no anotado a mano.",
-      "Funciona en el celular Android que ya tienen, con o sin internet.",
-    ],
-    cta: { label: "Soy contador", href: URLS.whatsappContador } satisfies Cta,
-    ctaNote: "Te respondemos por WhatsApp.",
+  // Panel web en producción. Usa planillas CSV: no prometer que se sube un archivo de Excel (Principio I)
+  webPanel: {
+    label: "En planes pagados",
+    title: "También desde el computador",
+    items: [
+      {
+        icon: "upload",
+        title: "Carga masiva",
+        description: "Crea todos tus productos de una vez con una planilla.",
+      },
+      {
+        icon: "download",
+        title: "Descarga",
+        description: "Baja productos y movimientos, listos para abrir en Excel.",
+      },
+    ] satisfies Item[],
   },
 
   // Principio I: se deja vacío hasta tener testimonios reales; vacío = sección oculta.
@@ -336,7 +360,7 @@ export const landing = {
       {
         question: "¿Puedo tener varias bodegas y usuarios?",
         answer:
-          "El plan gratis incluye 1 bodega y hasta dos usuarios. Más bodegas, más usuarios, panel web y exportar a Excel: En planes pagados.",
+          "El plan gratis incluye 1 bodega y hasta dos usuarios. Más bodegas, más usuarios, panel web, carga masiva y exportar a Excel: En planes pagados.",
       },
       {
         question: "¿Dónde quedan mis datos?",

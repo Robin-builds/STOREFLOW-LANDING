@@ -49,15 +49,15 @@ test("SC-009 [FR-009] las preguntas abren y cierran con teclado", async ({ page 
   await expect(first.locator("p")).toBeHidden();
 });
 
-test("SC-009 [FR-009] enfocar un botón con teclado resalta su tarjeta (spec 004)", async ({ page }) => {
+test("SC-009 [FR-009] enfocar una pregunta con teclado resalta su botón (spec 004)", async ({ page }) => {
   await page.goto("/");
-  const card = page.locator('[data-section="accountants"] .card-hover');
-  const shadow = () => card.evaluate((el) => getComputedStyle(el).boxShadow);
-  const rest = await shadow();
+  const question = page.locator("details").first();
+  const color = () => question.locator(".faq-toggle").evaluate((el) => getComputedStyle(el).backgroundColor);
+  const rest = await color();
   // Una tecla previa hace que el navegador trate el foco como de teclado (:focus-visible)
   await page.keyboard.press("Tab");
-  await page.locator('[data-cta="accountant"]').focus();
-  await expect.poll(shadow).not.toBe(rest);
+  await question.locator("summary").focus();
+  await expect.poll(color).not.toBe(rest);
 });
 
 test.describe("sin JavaScript", () => {

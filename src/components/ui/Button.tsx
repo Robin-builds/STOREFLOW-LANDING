@@ -7,12 +7,12 @@ type ButtonProps = {
   size?: "sm" | "md" | "lg";
   className?: string;
   /** Marca los botones que revisa scripts/verify-landing.mjs (data-cta) */
-  cta?: "install" | "accountant";
+  cta?: "install";
 };
 
 // Jerarquía de acciones (Principio II):
 // primary   = única conversión ("Pruébala gratis"), relleno con el primario del tema.
-// secondary = acciones subordinadas ("Ver cómo funciona", "Soy contador"), solo contorno.
+// secondary = acciones subordinadas ("Ver cómo funciona"), solo contorno.
 // ghost     = acceso utilitario ("Ingresar"), texto de enlace sin borde ni relleno.
 const variants = {
   primary: "bg-primary text-on-primary shadow-card hover:bg-primary-hover",

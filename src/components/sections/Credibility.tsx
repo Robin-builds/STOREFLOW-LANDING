@@ -11,7 +11,7 @@ export function Credibility() {
 
   return (
     <section data-section="credibility" aria-labelledby="credibilidad-title" className="bg-surface-2">
-      <Container className="py-6">
+      <Container className="py-5 sm:py-6">
         <h2 id="credibilidad-title" className="sr-only">
           {credibility.title}
         </h2>

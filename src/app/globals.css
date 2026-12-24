@@ -134,7 +134,7 @@
   --radius-card: 1rem;
 
   /* Espaciado vertical de secciones: crece con el viewport, sin saltos entre breakpoints */
-  --spacing-section: clamp(2.5rem, 4vw, 3.5rem);
+  --spacing-section: clamp(2.25rem, 4vw, 3.5rem);
 }
 
 @layer base {

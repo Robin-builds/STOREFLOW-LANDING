@@ -12,7 +12,7 @@ export function Problems() {
 
   return (
     <Section section="problems" titleId="problemas-title" title={problems.title} intro={problems.intro} tone="canvas">
-      <ul className="grid gap-4 lg:grid-cols-3 lg:gap-6">
+      <ul className="grid gap-3 sm:gap-4 lg:grid-cols-3 lg:gap-6">
         {problems.items.map(({ pain, result }, i) => (
           <li
             key={pain.title}
