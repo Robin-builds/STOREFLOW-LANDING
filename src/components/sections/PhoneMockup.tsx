@@ -11,7 +11,7 @@ type PhoneMockupProps = {
 
 const SIZES = "(min-width: 1024px) 300px, (min-width: 640px) 280px, 248px";
 
-/** "/screens/inicio.png" → "/screens/inicio-oscuro.png" (convención de la spec 003). */
+/** "/screens/productos.png" → "/screens/productos-oscuro.png" (convención de la spec 003). */
 function darkVariantOf(src: string) {
   return src.replace(/(\.[a-z0-9]+)$/i, "-oscuro$1");
 }

@@ -128,15 +128,15 @@ export const landing = {
     loginLine: { text: "¿Ya tienes cuenta?", link: "Ingresar" },
     /*
      * Recorrido del teléfono (spec 003): capturas REALES en /public/screens/ (Principio I),
-     * tomadas con una cuenta Free: sin funciones pagadas ni la marca anterior (FR-019).
-     * El alt describe solo lo que se ve; se revisa al recibir cada captura (T043).
+     * tomadas en la app vigente con datos de ejemplo: sin funciones pagadas ni la marca anterior (FR-019).
+     * El alt describe solo lo que se ve; si se cambia una captura, se revisa.
      * La app no muestra la autoría de los movimientos: ningún texto puede insinuarla.
      * La primera pantalla es la imagen principal del hero (LCP) y la única visible sin JS.
      */
     screens: [
       {
-        src: "/screens/inicio.png",
-        alt: "Pantalla de inicio de Almaceo",
+        src: "/screens/productos.png",
+        alt: "Lista de productos de Almaceo con el stock, el mínimo y el SKU de cada uno; los que están bajo el mínimo llevan una marca naranja",
         width: 1080,
         height: 2340,
         caption: "Ve cuánto tienes de un vistazo",
@@ -149,22 +149,22 @@ export const landing = {
         caption: "Escanea tus productos",
       },
       {
-        src: "/screens/movimiento.png",
-        alt: "Diálogo de Almaceo para registrar la salida de 12 unidades de un producto, con 151 disponibles y razón «Despacho a local»",
+        src: "/screens/registrar-salida.png",
+        alt: "Diálogo de Almaceo para registrar la salida de 12 unidades de arroz, con 120 disponibles y la razón «Despacho a local»",
         width: 1080,
         height: 2340,
         caption: "Anota lo que entra y lo que sale",
       },
       {
-        src: "/screens/alerta-stock.png",
-        alt: "Alertas de Almaceo con productos bajo stock mínimo, su stock actual y su mínimo",
+        src: "/screens/stock-bajo.png",
+        alt: "Alertas de Almaceo con cuatro productos bajo stock mínimo, su stock actual y su mínimo",
         width: 1080,
         height: 2340,
         caption: "Revisa qué está por acabarse",
       },
       {
-        src: "/screens/historial.png",
-        alt: "Historial de movimientos de Almaceo con entradas, SKU, cantidad, motivo y fecha",
+        src: "/screens/historial-movimientos.png",
+        alt: "Historial de movimientos de Almaceo con salidas y entradas, cada una con su cantidad, motivo y fecha",
         width: 1080,
         height: 2340,
         caption: "Mira qué pasó con cada producto",
@@ -203,7 +203,7 @@ export const landing = {
       },
       {
         icon: "history",
-        title: "El historial no se borra",
+        title: "El historial no se edita",
         description: "Cada movimiento queda anotado con su fecha y nadie puede editarlo.",
       },
       {
@@ -267,7 +267,7 @@ export const landing = {
       {
         icon: "users",
         title: "Crea tu cuenta",
-        description: "Descarga la app y regístrate. Tu primera bodega queda lista al crear la cuenta.",
+        description: "Descarga la app, regístrate y ponle nombre a tu negocio. Tu primera bodega queda lista.",
       },
       {
         icon: "scan",

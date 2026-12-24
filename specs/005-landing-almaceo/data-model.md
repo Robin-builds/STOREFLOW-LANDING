@@ -56,11 +56,11 @@ la marca antigua, sin función de pago visible. El `alt` describe solo lo que se
 
 | # | Archivo | Pilar que ilustra |
 |---|---------|-------------------|
-| 1 | `inicio.png` | 1 |
+| 1 | `productos.png` | 1 |
 | 2 | `escanear.png` | (cómo funciona) |
-| 3 | `movimiento.png` | 1 |
-| 4 | `alerta-stock.png` | 2 |
-| 5 | `historial.png` | 3 |
+| 3 | `registrar-salida.png` | 1 |
+| 4 | `stock-bajo.png` | 2 |
+| 5 | `historial-movimientos.png` | 3 |
 
 Variantes oscuras opcionales con la convención `x-oscuro.png`. Se elimina `bodega.png`.
 

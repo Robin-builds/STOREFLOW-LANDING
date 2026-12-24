@@ -133,10 +133,10 @@ Reglas comunes:
 
 ## Phase 7: Polish y publicación
 
-- [ ] T042 **OWNER** Entregar en `public/screens/` 5 capturas de 1080×2340 de la app Almaceo vigente con cuenta Free: `inicio.png`, `escanear.png`, `movimiento.png`, `alerta-stock.png`, `historial.png`, sin marca antigua ni funciones de pago (FR-019). Confirmar de paso S-4: la primera bodega se crea con la cuenta
-- [ ] T043 En `src/content/landing.ts`, escribir el `alt` de cada captura mirando la imagen entregada: solo lo que se ve, sin autoría (depende de T042)
-- [ ] T044 Validar en navegador, en claro y oscuro: contraste AA del wordmark en encabezado y pie, `/opengraph-image` con ALMACEO y el H1 nuevo, y la revisión visual de `specs/005-landing-almaceo/quickstart.md`, sección 4
-- [ ] T045 Ejecutar Lighthouse móvil con `npx lighthouse` (pedir confirmación) y registrar los puntajes y el comando de SC-018 en `specs/005-landing-almaceo/manual-review.md`: Performance ≥ 90, Accessibility ≥ 95, SEO ≥ 95 (depende de T043)
+- [X] T042 Capturas tomadas por el agente a pedido del owner, en emulador con la app 1.1.1 y la base de pruebas: `productos.png`, `registrar-salida.png`, `stock-bajo.png` e `historial-movimientos.png` en `public/screens/`. `escanear.png` se conserva. S-4 confirmado
+- [X] T043 En `src/content/landing.ts`, escribir el `alt` de cada captura mirando la imagen entregada: solo lo que se ve, sin autoría (depende de T042)
+- [X] T044 Validar en navegador, en claro y oscuro: contraste AA del wordmark en encabezado y pie, `/opengraph-image` con ALMACEO y el H1 nuevo, y la revisión visual de `specs/005-landing-almaceo/quickstart.md`, sección 4
+- [X] T045 Ejecutar Lighthouse móvil con `npx lighthouse` (pedir confirmación) y registrar los puntajes y el comando de SC-018 en `specs/005-landing-almaceo/manual-review.md`: Performance ≥ 90, Accessibility ≥ 95, SEO ≥ 95 (depende de T043)
 - [ ] T046 **OWNER** Completar las filas SC-003, SC-012, US-3, SC-013, SC-015 y SC-019 de `specs/005-landing-almaceo/manual-review.md`, con fecha y evidencia
 - [ ] T047 **OWNER** Cumplir lo externo de `specs/005-landing-almaceo/contracts/destinations-and-gates.md`: ficha de `cl.almaceo.app` pública, política de privacidad publicada (A-4; si cambia la dirección, actualizar `URLS.privacyPolicy`), y el DNS de `conoce.almaceo.cl` preparado (A-3). Asignar el dominio al proyecto de Vercel justo antes de T048, sin quitar el antiguo: hasta la fusión mostrará la landing de StoreFlow
 - [ ] T048 Ejecutar `npm run lint`, `npm run verify` completo (sin `--local`) y, si existe, `npm run test:browser`; todo sin fallos (depende de T042 a T047)

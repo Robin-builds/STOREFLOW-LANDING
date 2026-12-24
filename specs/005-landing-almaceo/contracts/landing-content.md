@@ -32,11 +32,11 @@ Leyendas del recorrido (≤ 32 caracteres, sin número) [propuesto]:
 
 | # | Archivo | Leyenda |
 |---|---------|---------|
-| 1 | `inicio.png` | Ve cuánto tienes de un vistazo |
+| 1 | `productos.png` | Ve cuánto tienes de un vistazo |
 | 2 | `escanear.png` | Escanea tus productos |
-| 3 | `movimiento.png` | Anota lo que entra y lo que sale |
-| 4 | `alerta-stock.png` | Revisa qué está por acabarse |
-| 5 | `historial.png` | Mira qué pasó con cada producto |
+| 3 | `registrar-salida.png` | Anota lo que entra y lo que sale |
+| 4 | `stock-bajo.png` | Revisa qué está por acabarse |
+| 5 | `historial-movimientos.png` | Mira qué pasó con cada producto |
 
 Los `alt` de las capturas se escriben **mirando cada imagen nueva** y describen solo lo que se ve. Regla: no
 puede decir quién hizo un movimiento ni nombrar nada que no se vea en la captura.
@@ -50,7 +50,7 @@ puede decir quién hizo un movimiento ni nombrar nada que no se vea en la captur
 |-------|-------------------|-------------------------|
 | `offline` | Con o sin señal | Anota en la bodega aunque no llegue internet. |
 | `scan` | La cámara es tu lector de códigos | Escanea códigos de barras y QR con el celular. |
-| `history` | El historial no se borra | Cada movimiento queda anotado con su fecha y nadie puede editarlo. |
+| `history` | El historial no se edita | Cada movimiento queda anotado con su fecha y nadie puede editarlo. |
 | `flag` | Hecho en Chile | Pensado para pymes chilenas. |
 
 La descripción del historial **no** menciona plazo (FR-022).
@@ -81,7 +81,7 @@ las necesitas." [propuesto].
 
 | Paso | Ícono | Título [contrato] | Descripción [propuesto] |
 |------|-------|-------------------|-------------------------|
-| 1 | `users` | Crea tu cuenta | Descarga la app y regístrate. Tu primera bodega queda lista al crear la cuenta. *(S-4: confirmar en la versión vigente antes de publicar)* |
+| 1 | `users` | Crea tu cuenta | Descarga la app, regístrate y ponle nombre a tu negocio. Tu primera bodega queda lista. |
 | 2 | `scan` | Carga tus productos con la cámara | Apunta al código de barras o QR de cada producto y agrégalo. La linterna ayuda si hay poca luz. |
 | 3 | `history` | Anota lo que entra y lo que sale | Cuando llega o sale mercadería, la anotas en segundos y el stock se ajusta. |
 

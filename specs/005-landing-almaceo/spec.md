@@ -38,6 +38,7 @@
 - Q: ¿Cómo debe decir la landing lo del historial, si en el plan Free solo se ven los últimos 90 días? → A: Sin mencionar plazo: se mantiene "no se borra" y no se precisa el límite de días (opción B). Riesgo aceptado por el owner.
 - Q: ¿La nota del hero debe decir "Gratis para siempre con 1 bodega" o una frase sin promesa de permanencia? → A: Se mantiene "Gratis para siempre con 1 bodega · App para Android" (opción A). El owner asume el compromiso de que Free no vence.
 - Q: Confirmado que Free muestra 90 días de historial, ¿se aclara en la landing? → A: Sí, solo en la pregunta sobre el costo. Reemplaza la respuesta anterior sobre el plazo.
+- Corrección por veracidad (app 1.1.1): "El historial no se borra" pasa a "El historial no se edita". Los movimientos no se pueden modificar ni borrar por separado, pero al eliminar un producto se eliminan los suyos.
 
 ## Propuesta de valor
 
@@ -51,7 +52,7 @@ Cada pilar parte de un dolor y se apoya en una función incluida en Free, para q
 |---|---|---|---|
 | 1 | Preguntan "¿queda?" y hay que ir a mirar | Respondes mirando el celular | Stock calculado con entradas y salidas |
 | 2 | Sabes que se acabó cuando ya perdiste la venta | Repones antes de quedarte sin | Stock mínimo y alerta de stock bajo |
-| 3 | Falta mercadería y nadie sabe qué pasó | Revisas qué salió, cuándo y por qué | Historial que no se edita ni se borra |
+| 3 | Falta mercadería y nadie sabe qué pasó | Revisas qué salió, cuándo y por qué | Historial que no se edita |
 
 Vencimientos **no es pilar**: en el catálogo de planes del repo de la app, los lotes no están en Free ni en Standard (ver A-2).
 
@@ -140,7 +141,7 @@ Como contador, quiero escribir por WhatsApp, para evaluar si se la recomiendo a 
 ### Marca
 
 - **FR-018**: "StoreFlow", "StockFlow" y "Almacea" MUST NOT aparecer en textos, textos alternativos, metadatos, imagen para compartir ni enlaces.
-- **FR-019**: Las capturas MUST ser de la app Almaceo vigente, tomadas con una cuenta en plan Free, y MUST NOT mostrar la marca antigua ni funciones pagadas.
+- **FR-019**: Las capturas MUST ser de la app Almaceo vigente, tomadas con datos de ejemplo, y MUST NOT mostrar la marca antigua ni funciones pagadas.
 - **FR-020**: La dirección pública MUST NOT contener una marca antigua.
 - **FR-021**: La dirección antigua MUST redirigir de forma permanente a la nueva.
 
@@ -155,7 +156,7 @@ El owner lo aprueba antes de `/speckit-plan`.
 | Bajada | Anota lo que entra y lo que sale desde tu celular, con o sin señal. Almaceo lleva la cuenta y te muestra qué está por acabarse. |
 | Botones | Pruébala gratis · Ver cómo funciona |
 | Nota | Gratis para siempre con 1 bodega · App para Android |
-| Credibilidad | Con o sin señal · La cámara es tu lector de códigos · El historial no se borra · Hecho en Chile |
+| Credibilidad | Con o sin señal · La cámara es tu lector de códigos · El historial no se edita · Hecho en Chile |
 | Título dolores | ¿Cuánto te cuesta no saber? |
 | Dolor 1 | **«¿Queda?»** Y hay que ir a la bodega a mirar. |
 | Dolor 2 | **Se acabó y no sabías.** Te enteras cuando el cliente ya se fue. |
@@ -223,8 +224,8 @@ El owner lo aprueba antes de `/speckit-plan`.
 - **S-1**: Se reutiliza el repo de la landing. No se crea otro proyecto ni se toca `official-site`.
 - **S-2**: Paleta, tipografía e ícono no cambian. El logo es el wordmark de almaceo.cl.
 - **S-3**: El WhatsApp vigente es el que publica almaceo.cl (+56 9 5759 6588).
-- **S-4**: Al crear la cuenta, la app crea la primera bodega. Lo dice la guía rápida de julio de 2026; se confirma en la versión vigente antes de publicar los pasos.
-- **S-5**: El owner toma las capturas nuevas.
+- **S-4**: Confirmado en la app 1.1.1: al completar los datos del negocio, la app crea la "Bodega Principal".
+- **S-5**: Las capturas nuevas las tomó el agente a pedido del owner, con la app 1.1.1 y datos de ejemplo.
 
 ## Fuera de alcance
 

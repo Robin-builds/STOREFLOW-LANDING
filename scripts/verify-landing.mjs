@@ -6,7 +6,6 @@
  *   npm run verify -- --local    lo que depende de terceros o personas queda "pendiente"
  */
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
 import { spawn, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import http from "node:http";
@@ -38,9 +37,7 @@ const SECTORS = [
   ["3", "Distribuidora", "Cada despacho queda anotado con su fecha y su motivo."],
   ["1", "Bodega", "Registra al fondo de la bodega, aunque no llegue la señal."],
 ];
-const SCREENS = ["inicio", "escanear", "movimiento", "alerta-stock", "historial"];
-// Capturas de la app anterior (inicio del SHA-256): siguen solo hasta recibir las nuevas (T042)
-const OLD_SCREENS = new Set(["306fb4108d1a8be4", "e52d12f77df8242c", "1310b33a1fdaa1ee", "a932e5a3c8aabd01"]);
+const SCREENS = ["productos", "escanear", "registrar-salida", "stock-bajo", "historial-movimientos"];
 const OLD_BRANDS = /store\s?flow|stock\s?flow|almacea/i;
 const PAID_LABEL = "En planes pagados";
 const PAID_TERMS = /\bbodegas\b|más de una bodega|\busuarios\b|\broles\b|\bequipo\b|\bpanel\b|versión web|\bexcel\b|\bexporta|\blotes?\b|\bvencimiento/i;
@@ -297,13 +294,8 @@ async function runChecks(port) {
   });
 
   await check("SC-015", ["FR-018", "FR-019"], () => {
-    const bad = SCREENS.flatMap((name) => {
-      const file = path.join(ROOT, `public/screens/${name}.png`);
-      if (!fs.existsSync(file)) return [`falta ${name}.png`];
-      const hash = createHash("sha256").update(fs.readFileSync(file)).digest("hex").slice(0, 16);
-      return OLD_SCREENS.has(hash) ? [`${name}.png es de la app anterior`] : [];
-    });
-    assert.equal(bad.length, 0, bad.join("; "));
+    const bad = SCREENS.filter((name) => !fs.existsSync(path.join(ROOT, `public/screens/${name}.png`)));
+    assert.equal(bad.length, 0, `faltan: ${bad.join(", ")}`);
     assert.deepEqual(landing.hero.screens.map((s) => s.src), SCREENS.map((n) => `/screens/${n}.png`));
     assert.ok(!body.includes(landing.hero.screenshotPending), "se ve el aviso de captura pendiente");
   }, { external: true });
