@@ -1,6 +1,6 @@
 /*
  * Guarda de publicación (spec 005, FR-013 y FR-017). Corre antes de `next build`.
- * En producción detiene el build si la ficha de Google Play, la política de privacidad o la
+ * En producción detiene el build si el destino de "Pruébala gratis", la política de privacidad o la
  * dirección nueva no responden 200. Un build fallido deja en pie la versión publicada.
  * En local y en las vistas previas no consulta nada.
  */
@@ -10,8 +10,8 @@ if (process.env.VERCEL_ENV !== "production") process.exit(0);
 const { URLS } = await import("../src/content/landing.ts");
 
 const targets = [
-  // gl=CL: el servidor de build está fuera de Chile y la ficha podría depender del país
-  ["Ficha de Google Play", `${URLS.googlePlay}&hl=es_CL&gl=CL`],
+  // gl=CL: el servidor de build está fuera de Chile y la ficha de Google Play podría depender del país
+  ["Pruébala gratis", URLS.install.includes("play.google.com") ? `${URLS.install}&hl=es_CL&gl=CL` : URLS.install],
   ["Política de privacidad", URLS.privacyPolicy],
   // La dirección antigua redirige aquí con un 308 que los navegadores guardan
   ["Dirección nueva", URLS.site],

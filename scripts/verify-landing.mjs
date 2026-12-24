@@ -185,6 +185,7 @@ async function runChecks(port) {
   };
   const links = elements(body, "a").map((a) => ({ ...a, href: attr(a.open, "href"), text: text(a.html) }));
   const cta = (name) => links.filter((a) => attr(a.open, "data-cta") === name);
+  const toWhatsApp = (href) => href.startsWith(`${WHATSAPP}?`) && new URL(href).searchParams.get("text").includes("Almaceo");
   // El panel web es un solo bloque: su etiqueta "En planes pagados" cubre a las dos funciones
   const web = elements(body, "section", (t) => attr(t, "data-section") === "web")[0]?.html ?? "";
   const withoutWeb = (h) => (text(web).includes(PAID_LABEL) ? h.replace(web, "") : h);
@@ -267,10 +268,14 @@ async function runChecks(port) {
     for (const name of ["header", "hero", "final"]) assert.ok(section(name).includes('data-cta="install"'), `falta en ${name}`);
     assert.equal(new Set(install.map((a) => a.text)).size, 1, "textos distintos");
     assert.match(install[0].text, /^Pruébala gratis/);
-    for (const a of install) assert.equal(a.href, PLAY);
+    // Mientras la ficha no sea pública, el botón pide la prueba por WhatsApp (spec 005, FR-012)
+    for (const a of install) assert.ok(a.href === PLAY || toWhatsApp(a.href), `apunta a ${a.href}`);
+    assert.equal(new Set(install.map((a) => a.href)).size, 1, "destinos distintos");
   });
 
   await check("SC-011", ["FR-013"], async () => {
+    // Con WhatsApp el botón funciona sin la ficha; con Google Play, la ficha debe ser pública
+    if (cta("install").every((a) => toWhatsApp(a.href))) return;
     const status = await statuses.get(PLAY_CHECK);
     assert.equal(status, 200, `la ficha de Google Play no es pública: ${status}`);
   }, { external: true });
@@ -280,7 +285,6 @@ async function runChecks(port) {
     assert.ok(found.length > 0, `no hay enlace "${label}"`);
     for (const a of found) assert.ok(test(a.href), `"${label}" apunta a ${a.href}`);
   };
-  const toWhatsApp = (href) => href.startsWith(`${WHATSAPP}?`) && new URL(href).searchParams.get("text").includes("Almaceo");
 
   await check("SC-012 Ingresar y Privacidad", ["FR-015", "FR-017"], () => {
     linkTo("Ingresar", (h) => h === WEBSITE);

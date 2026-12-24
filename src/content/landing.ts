@@ -71,8 +71,9 @@ const whatsappLink = (message: string) =>
 export const URLS = {
   // Dirección pública. La antigua redirige aquí (next.config.ts).
   site: "https://conoce.almaceo.cl",
-  // Ficha pública. scripts/gate-publish.mjs impide publicar mientras no abra sin sesión (FR-013).
-  googlePlay: "https://play.google.com/store/apps/details?id=cl.almaceo.app",
+  // Destino de "Pruébala gratis". TEMPORAL: pide la prueba por WhatsApp hasta que la ficha de Google Play
+  // sea pública. Ese día, cambiar por: https://play.google.com/store/apps/details?id=cl.almaceo.app
+  install: whatsappLink("Hola, quiero probar Almaceo gratis en mi celular Android"),
   whatsappNumber: WHATSAPP_NUMBER,
   whatsappGeneral: whatsappLink("Hola, quiero saber más de Almaceo"),
   // Texto oficial, publicado desde el repo almaceo-legal. La guarda exige que responda (FR-017).
@@ -86,7 +87,7 @@ export const URLS = {
 /* Copy                                                                */
 /* ------------------------------------------------------------------ */
 
-const ctaPrincipal: Cta = { label: "Pruébala gratis", href: URLS.googlePlay };
+const ctaPrincipal: Cta = { label: "Pruébala gratis", href: URLS.install };
 
 export const landing = {
   meta: {
@@ -355,7 +356,7 @@ export const landing = {
       {
         question: "¿Sirve en iPhone?",
         answer:
-          "Hoy no. Almaceo está disponible solo para celulares Android, en Google Play.",
+          "Hoy no. Almaceo está disponible solo para celulares Android.",
       },
       {
         question: "¿Puedo tener varias bodegas y usuarios?",
@@ -383,7 +384,7 @@ export const landing = {
   finalCta: {
     title: "Parte hoy con tu primer producto",
     cta: ctaPrincipal,
-    note: "Gratis para siempre con 1 bodega · Disponible en Google Play",
+    note: "Gratis para siempre con 1 bodega · App para Android",
   },
 
   footer: {

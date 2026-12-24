@@ -122,7 +122,7 @@ FR-007 no aplica a esta sección. Cada respuesta que mencione una función de pa
 |----------|-----------|
 | ¿Funciona sin internet? | Sí. Puedes anotar entradas y salidas sin conexión. Todo queda guardado en el celular y se respalda solo cuando vuelve internet. |
 | ¿Cuánto cuesta? | Puedes empezar gratis, con 1 bodega. En el plan gratis ves los últimos 90 días del historial. También hay planes pagados para negocios con más necesidades. **Enlace**: "Ver planes" → `URLS.plans`. Sin montos. |
-| ¿Sirve en iPhone? | Hoy no. Almaceo está disponible solo para celulares Android, en Google Play. |
+| ¿Sirve en iPhone? | Hoy no. Almaceo está disponible solo para celulares Android. |
 | ¿Puedo tener varias bodegas y usuarios? | El plan gratis incluye 1 bodega y hasta dos usuarios. Más bodegas, más usuarios, panel web y exportar a Excel: En planes pagados. |
 | ¿Dónde quedan mis datos? | Se guardan en tu celular y, cuando hay conexión, se respaldan en servidores seguros. Los datos de tu empresa están separados de los de cualquier otra. |
 | ¿Emite boletas o facturas? | No. Almaceo es para controlar tu inventario y hoy no emite boletas ni facturas. |
@@ -135,7 +135,7 @@ FR-007 no aplica a esta sección. Cada respuesta que mencione una función de pa
 | `finalCta.title` | Parte hoy con tu primer producto | contrato |
 | `finalCta.subtitle` | Instala Almaceo en tu celular Android y anota tu primer movimiento hoy. | propuesto |
 | `finalCta.cta` | Pruébala gratis → `URLS.googlePlay` | contrato |
-| `finalCta.note` | Gratis para siempre con 1 bodega · Disponible en Google Play | propuesto |
+| `finalCta.note` | Gratis para siempre con 1 bodega · App para Android | propuesto |
 | `footer.tagline` | Control de inventario para pymes chilenas. | propuesto (ya existía) |
 | `footer.byline` | Almaceo · Hecho en Chile (texto, sin enlace) | propuesto (decisión 2 del plan) |
 | `footer.loginLabel` | Ingresar | propuesto |

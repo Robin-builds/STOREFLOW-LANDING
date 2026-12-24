@@ -131,8 +131,8 @@ Como contador, quiero escribir por WhatsApp, para evaluar si se la recomiendo a 
 ### Conversión y destinos
 
 - **FR-011**: "Pruébala gratis" MUST aparecer en encabezado, hero y cierre, con el mismo texto y destino.
-- **FR-012**: Su destino MUST ser la ficha pública de `cl.almaceo.app` en Google Play.
-- **FR-013**: La landing nueva MUST NOT publicarse mientras esa ficha no abra sin sesión iniciada.
+- **FR-012**: Su destino MUST ser la ficha pública de `cl.almaceo.app` en Google Play. Mientras esa ficha no sea pública, MUST abrir WhatsApp con un mensaje para pedir la prueba (publicación pedida por el owner el 2026-12-23).
+- **FR-013**: La landing MUST NOT publicarse con un botón principal que lleve a un error: no puede enlazar a la ficha de Google Play mientras no abra sin sesión iniciada.
 - **FR-014**: "Soy contador" y "Contacto" MUST abrir WhatsApp con el número vigente de Almaceo.
 - **FR-015**: "Ingresar" MUST abrir `https://almaceo.cl/dashboard`.
 - **FR-016**: La pregunta sobre el costo MUST enlazar a `https://almaceo.cl/planes`, sin montos.
