@@ -1,32 +1,37 @@
 <!--
 Sync Impact Report
-- Versión: 1.0.0 → 1.1.0 (MINOR: se amplían materialmente reglas existentes)
+- Versión: 1.3.0 → 1.3.1 (PATCH: redacción, ninguna regla cambia). La landing deja de dirigirse a contadores (spec 007):
+  se actualizan la justificación del Principio I y un ejemplo del Principio II.
+- Anterior: 1.2.0 → 1.3.0 (MINOR: se amplía materialmente el Principio I)
+- Pedida por el owner el 2026-12-23: la carga masiva ya existe y funciona en producción
 - Principios modificados:
-  - II. Una conversión principal: + regla para accesos utilitarios ("Ingresar")
-  - III. Contenido separado de la presentación: + tokens de marca derivados de `ui/theme/` de la app Android
-  - V. Mobile-first y accesible: contraste AA ahora exigido en tema claro Y oscuro
+  - I. Veracidad: lo que afirma la landing puede existir en la app o en el panel web; "importación desde Excel"
+    sale de las funcionalidades fuera de alcance; + regla para presentar la carga masiva y la descarga
 - Secciones añadidas: ninguna
 - Secciones eliminadas: ninguna
-- Impacto en specs existentes: 001-storeflow-landing no tiene tema oscuro (incumple V) y su paleta
-  no se ha verificado contra `ui/theme/` (III). Requiere spec de seguimiento.
+- Impacto en specs existentes: la spec 007 usa la regla nueva y reemplaza la parte de FR-006 (spec 005) que
+  prohibía mencionar la carga de productos desde una planilla.
 - TODOs: ninguno
 -->
 
-# StoreFlow Landing Constitution
+# Almaceo Landing Constitution
 
 ## Core Principles
 
 ### I. Veracidad del contenido (NON-NEGOTIABLE)
-- Todo lo que la landing afirma MUST existir hoy en la app publicada en Google Play.
+- Todo lo que la landing afirma MUST existir hoy en la app publicada en Google Play o en el panel web en producción.
 - MUST NOT incluir métricas de tracción, testimonios, logos de clientes, sellos de prensa ni precios que no sean reales y verificables.
 - La sección de testimonios MUST renderizarse solo si el array `testimonios` contiene datos reales.
-- Funcionalidades fuera de alcance (órdenes de compra, facturación/boletas/DTE/SII, iPhone, alertas por WhatsApp, importación desde Excel, integraciones, precios con montos) MUST NOT mencionarse ni insinuarse. Si una FAQ las toca, la respuesta MUST decir con honestidad que hoy no están disponibles.
+- MUST NOT afirmarse que la app muestra quién hizo cada movimiento mientras no lo muestre.
+- Toda función que el plan Free no incluya MUST indicarlo en el mismo bloque.
+- La carga masiva de productos y la descarga de datos MUST presentarse como funciones del panel web, no de la app. Ambas usan una planilla CSV, que se llena y se abre en Excel: MUST NOT prometerse que se sube un archivo de Excel (.xlsx) ni que la carga es automática.
+- Funcionalidades fuera de alcance (órdenes de compra, facturación/boletas/DTE/SII, iPhone, alertas por WhatsApp, integraciones, precios con montos) MUST NOT mencionarse ni insinuarse. Si una FAQ las toca, la respuesta MUST decir con honestidad que hoy no están disponibles.
 
-**Justificación:** el canal de crecimiento son los contadores, cuya confianza es el activo principal. Una afirmación falsa en la landing invalida toda la estrategia de canal.
+**Justificación:** quien instala por una promesa falsa se va y no vuelve. La confianza del dueño del negocio es el activo principal de la landing.
 
 ### II. Una conversión principal
 - La página MUST tener un solo objetivo primario: instalar la app desde Google Play ("Pruébala gratis").
-- Las CTA secundarias ("Ver cómo funciona", "Soy contador") MUST ser visualmente subordinadas a la principal.
+- Las CTA secundarias (como "Ver cómo funciona") MUST ser visualmente subordinadas a la principal.
 - Accesos utilitarios para usuarios existentes (Ingresar) no cuentan como conversión y MUST ser visualmente secundarios.
 - Todas las URLs de destino MUST vivir en una sola constante en `src/content/landing.ts`; ningún componente MUST tener URLs hardcodeadas.
 
@@ -73,7 +78,7 @@ Sync Impact Report
 ## Restricciones técnicas
 
 - Stack: Next.js (App Router) + TypeScript (strict) + Tailwind CSS, deploy en Vercel.
-- Proyecto independiente del dashboard `stockflow-web`; no comparten código ni dependencias.
+- Proyecto independiente del panel web de Almaceo (repo `stockflow-web`); no comparten código ni dependencias.
 - Server Components por defecto.
 - Antes de usar una API de Next.js o Tailwind, su firma y sintaxis MUST verificarse contra la versión instalada (Context7 o docs oficiales). MUST NOT asumirse Tailwind v3 vs v4.
 - Metadata obligatoria: title, description, Open Graph, `lang="es-CL"`.
@@ -97,4 +102,4 @@ Sync Impact Report
   - MINOR: se agrega un principio o sección, o se amplía materialmente una regla.
   - PATCH: aclaraciones de redacción sin cambio de significado.
 
-**Version**: 1.1.0 | **Ratified**: 2026-11-07 | **Last Amended**: 2026-11-08
+**Version**: 1.3.1 | **Ratified**: 2026-11-07 | **Last Amended**: 2026-12-23

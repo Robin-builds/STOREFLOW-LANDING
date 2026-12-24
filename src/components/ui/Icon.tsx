@@ -32,13 +32,6 @@ const paths: Record<IconName, React.ReactNode> = {
       <path d="M12 9v4M12 17h.01" />
     </>
   ),
-  calendar: (
-    <>
-      <rect x="3" y="5" width="18" height="16" rx="2" />
-      <path d="M16 3v4M8 3v4M3 10h18" />
-      <path d="M8 14h3v3H8z" />
-    </>
-  ),
   offline: (
     <>
       <path d="M2 2l20 20" />
@@ -51,18 +44,6 @@ const paths: Record<IconName, React.ReactNode> = {
       <circle cx="9" cy="8" r="3.5" />
       <path d="M2.5 20a6.5 6.5 0 0 1 13 0" />
       <path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 20a6.5 6.5 0 0 0-3-5.5" />
-    </>
-  ),
-  monitor: (
-    <>
-      <rect x="2" y="4" width="20" height="13" rx="2" />
-      <path d="M8 21h8M12 17v4" />
-    </>
-  ),
-  shield: (
-    <>
-      <path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z" />
-      <path d="m9 12 2 2 4-4" />
     </>
   ),
   flag: (
@@ -90,14 +71,16 @@ const paths: Record<IconName, React.ReactNode> = {
       <circle cx="17" cy="18" r="2" />
     </>
   ),
-  notebook: (
+  shirt: <path d="M8 3 4 5.5 2.5 10 6 11v10h12V11l3.5-1L20 5.5 16 3a4 4 0 0 1-8 0Z" />,
+  gear: (
     <>
-      <rect x="5" y="3" width="15" height="18" rx="2" />
-      <path d="M3 7h4M3 12h4M3 17h4" />
-      <path d="M10 8h6M10 12h6" />
+      <circle cx="12" cy="12" r="3" />
+      <circle cx="12" cy="12" r="7" />
+      <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" />
     </>
   ),
-  check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
+  upload: <path d="M12 16V4M7 9l5-5 5 5M4 20h16" />,
+  download: <path d="M12 4v12M7 11l5 5 5-5M4 20h16" />,
   "trend-down": (
     <>
       <path d="m3 7 6 6 4-4 8 8" />

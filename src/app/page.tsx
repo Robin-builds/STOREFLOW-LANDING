@@ -3,10 +3,9 @@ import { Navbar } from "@/components/sections/Navbar";
 import { Hero } from "@/components/sections/Hero";
 import { Credibility } from "@/components/sections/Credibility";
 import { Problems } from "@/components/sections/Problems";
-import { Benefits } from "@/components/sections/Benefits";
 import { HowItWorks } from "@/components/sections/HowItWorks";
 import { UseCases } from "@/components/sections/UseCases";
-import { Accountants } from "@/components/sections/Accountants";
+import { WebPanel } from "@/components/sections/WebPanel";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { Faq } from "@/components/sections/Faq";
 import { FinalCta } from "@/components/sections/FinalCta";
@@ -28,10 +27,9 @@ export default function Home() {
         <Hero />
         <Credibility />
         <Problems />
-        <Benefits />
         <HowItWorks />
         <UseCases />
-        <Accountants />
+        <WebPanel />
         <Testimonials />
         <Faq />
         <FinalCta />

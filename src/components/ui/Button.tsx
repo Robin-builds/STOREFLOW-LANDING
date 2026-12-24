@@ -6,11 +6,13 @@ type ButtonProps = {
   variant?: "primary" | "secondary" | "ghost";
   size?: "sm" | "md" | "lg";
   className?: string;
+  /** Marca los botones que revisa scripts/verify-landing.mjs (data-cta) */
+  cta?: "install";
 };
 
 // Jerarquía de acciones (Principio II):
 // primary   = única conversión ("Pruébala gratis"), relleno con el primario del tema.
-// secondary = acciones subordinadas ("Ver cómo funciona", "Soy contador"), solo contorno.
+// secondary = acciones subordinadas ("Ver cómo funciona"), solo contorno.
 // ghost     = acceso utilitario ("Ingresar"), texto de enlace sin borde ni relleno.
 const variants = {
   primary: "bg-primary text-on-primary shadow-card hover:bg-primary-hover",
@@ -26,7 +28,7 @@ const sizes = {
 } as const;
 
 /** Enlace con apariencia de botón. Los destinos externos se abren en pestaña nueva. */
-export function Button({ href, children, variant = "primary", size = "md", className = "" }: ButtonProps) {
+export function Button({ href, children, variant = "primary", size = "md", className = "", cta }: ButtonProps) {
   const external = href.startsWith("http");
   // ghost no lleva padding horizontal grande: se lee como enlace
   const sizeClass = variant === "ghost" ? sizes[size].replace(/px-\d+/, "px-2") : sizes[size];
@@ -34,6 +36,7 @@ export function Button({ href, children, variant = "primary", size = "md", class
   return (
     <a
       href={href}
+      data-cta={cta}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       className={`inline-flex items-center justify-center gap-2 rounded-button font-semibold transition-colors duration-150 ${variants[variant]} ${sizeClass} ${className}`}
     >

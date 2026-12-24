@@ -13,11 +13,12 @@ export function Hero() {
 
   return (
     <section
+      data-section="hero"
       id="inicio"
       aria-labelledby="hero-title"
       className="relative isolate overflow-hidden bg-[linear-gradient(180deg,var(--bg-top),var(--bg-mid)_60%,var(--bg-bottom))]"
     >
-      <Container className="grid items-center gap-14 pt-10 pb-20 sm:pt-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10 lg:pt-16 lg:pb-24">
+      <Container className="grid items-center gap-8 pt-8 pb-8 sm:pt-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10 lg:pt-12 lg:pb-12">
         <div className="max-w-2xl">
           <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-sm font-medium text-fg-2">
             <span aria-hidden="true" className="size-1.5 rounded-full bg-ok" />
@@ -34,7 +35,7 @@ export function Hero() {
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-fg-2 sm:text-xl">{hero.subtitle}</p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <Button href={hero.primary.href} size="lg">
+            <Button href={hero.primary.href} size="lg" cta="install">
               {hero.primary.label}
               <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" className="size-5">
                 <path
@@ -49,13 +50,13 @@ export function Hero() {
             </Button>
           </div>
 
-          <p className="mt-4 text-sm text-fg-3">{hero.note}</p>
+          <p data-hero-note="" className="mt-4 text-sm text-fg-3">{hero.note}</p>
 
           {/* Acceso para usuarios existentes: utilitario, bajo los CTA (FR-010) */}
           <p className="mt-2 text-sm text-fg-3">
             {hero.loginLine.text}{" "}
             <a
-              href={URLS.webAppLogin}
+              href={URLS.website}
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-sm font-semibold text-link underline underline-offset-4 hover:no-underline"

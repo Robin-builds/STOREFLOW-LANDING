@@ -6,15 +6,15 @@ import { Section } from "@/components/ui/Section";
  * pantalla anuncian expandido/colapsado y funciona sin JavaScript.
  */
 export function Faq() {
-  const { faq } = landing;
+  const { faq, a11y } = landing;
 
   return (
-    <Section titleId="faq-title" title={faq.title} tone="surface">
+    <Section section="faq" titleId="faq-title" title={faq.title} tone="surface">
       <div className="mx-auto max-w-3xl divide-y divide-line rounded-card border border-line bg-surface-2 px-5 sm:px-8">
         {faq.items.map((item) => (
           <details key={item.question} className="group">
             {/* list-none + marcador webkit oculto: se reemplaza por el ícono +/- propio */}
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-left text-lg font-semibold text-fg [&::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-3.5 text-left text-lg font-semibold text-fg [&::-webkit-details-marker]:hidden">
               {item.question}
               <span
                 aria-hidden="true"
@@ -26,7 +26,22 @@ export function Faq() {
               </span>
             </summary>
             {/* muted-2 y no text-3: sobre surface-2 en claro text-3 queda bajo AA */}
-            <p className="pr-12 pb-6 leading-relaxed text-muted-2">{item.answer}</p>
+            <p className="pr-12 pb-5 leading-relaxed text-muted-2">{item.answer}
+              {item.link && (
+                <>
+                  {" "}
+                  <a
+                    href={item.link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-sm font-semibold text-link underline underline-offset-4 hover:no-underline"
+                  >
+                    {item.link.label}
+                    <span className="sr-only"> {a11y.newTab}</span>
+                  </a>
+                </>
+              )}
+            </p>
           </details>
         ))}
       </div>

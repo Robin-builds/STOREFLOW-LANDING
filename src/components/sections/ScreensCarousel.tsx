@@ -121,7 +121,7 @@ export function ScreensCarousel({ captions, children }: { captions: string[]; ch
           type="button"
           onClick={togglePlaying}
           aria-label={playing ? copy.pause : copy.play}
-          className="mr-1 inline-grid size-9 place-items-center rounded-full text-fg-2 transition-colors hover:bg-surface-2 hover:text-fg motion-reduce:hidden"
+          className="mr-1 inline-grid size-11 place-items-center rounded-full text-fg-2 transition-colors hover:bg-surface-2 hover:text-fg motion-reduce:hidden"
         >
           {playing ? (
             <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" className="size-4">
@@ -144,8 +144,8 @@ export function ScreensCarousel({ captions, children }: { captions: string[]; ch
               onClick={() => goTo(i)}
               aria-label={copy.goTo(i + 1, total, caption)}
               aria-current={current ? "true" : undefined}
-              // Objetivo táctil de 28 px; el activo es más ancho (no depende solo del color)
-              className="group inline-grid h-7 min-w-7 place-items-center rounded-full px-1"
+              // 44 px de alto para tocarlo con el dedo (spec 006); el activo es más ancho (no depende solo del color)
+              className="group inline-grid h-11 min-w-7 place-items-center rounded-full px-1"
             >
               <span
                 aria-hidden="true"

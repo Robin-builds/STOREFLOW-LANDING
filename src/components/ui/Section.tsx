@@ -1,6 +1,8 @@
 import { Container } from "./Container";
 
 type SectionProps = {
+  /** Nombre estable de la sección para scripts/verify-landing.mjs (data-section) */
+  section: string;
   /** id del H2; también sirve para aria-labelledby */
   titleId: string;
   title: string;
@@ -22,18 +24,18 @@ const tones = {
  * Bloque de sección estándar: padding vertical del token --spacing-section y encabezado
  * H2 + bajada. Sin bordes: el cambio de fondo separa las secciones.
  */
-export function Section({ titleId, title, intro, id, tone = "canvas", children }: SectionProps) {
+export function Section({ section, titleId, title, intro, id, tone = "canvas", children }: SectionProps) {
   return (
     // scroll-mt compensa la barra sticky al llegar por ancla
-    <section id={id} aria-labelledby={titleId} className={`${tones[tone]} scroll-mt-16 py-section`}>
+    <section data-section={section} id={id} aria-labelledby={titleId} className={`${tones[tone]} scroll-mt-16 py-section`}>
       <Container>
         <div className="mx-auto max-w-2xl text-center">
           <h2 id={titleId} className="text-3xl font-bold tracking-tight text-fg sm:text-4xl">
             {title}
           </h2>
-          {intro && <p className="mt-4 text-lg text-fg-2">{intro}</p>}
+          {intro && <p className="mt-2 text-lg text-fg-2">{intro}</p>}
         </div>
-        <div className="mt-12 sm:mt-16">{children}</div>
+        <div className="mt-6 md:mt-8">{children}</div>
       </Container>
     </section>
   );
