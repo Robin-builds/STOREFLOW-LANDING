@@ -7,10 +7,10 @@ export function Problems() {
   const { problems } = landing;
 
   return (
-    <Section titleId="problemas-title" title={problems.title} intro={problems.intro} tone="canvas">
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-        {problems.items.map((item) => (
-          <li key={item.title} className="card-hover rounded-card border border-line bg-surface p-6 shadow-card">
+    <Section section="problems" titleId="problemas-title" title={problems.title} intro={problems.intro} tone="canvas">
+      <ul className="grid gap-4 lg:grid-cols-3 lg:gap-6">
+        {problems.items.map((item, i) => (
+          <li key={item.title} data-pillar={i + 1} className="card-hover rounded-card border border-line bg-surface p-6 shadow-card">
             <span className="card-icon grid size-11 place-items-center rounded-xl bg-accent/12 text-accent">
               <Icon name={item.icon} />
             </span>

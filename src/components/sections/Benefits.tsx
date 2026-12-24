@@ -7,10 +7,10 @@ export function Benefits() {
   const { benefits } = landing;
 
   return (
-    <Section titleId="beneficios-title" title={benefits.title} intro={benefits.intro} tone="surface">
-      <ul className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-        {benefits.items.map((item) => (
-          <li key={item.title} className="card-hover card-ghost flex gap-4 [--card-lit-bg:var(--surface-2)]">
+    <Section section="benefits" titleId="beneficios-title" title={benefits.title} intro={benefits.intro} tone="surface">
+      <ul className="grid gap-x-8 gap-y-10 lg:grid-cols-3">
+        {benefits.items.map((item, i) => (
+          <li key={item.title} data-pillar={i + 1} className="card-hover card-ghost flex gap-4 [--card-lit-bg:var(--surface-2)]">
             <span className="card-icon grid size-11 shrink-0 place-items-center rounded-xl bg-primary/12 text-primary">
               <Icon name={item.icon} />
             </span>

@@ -13,7 +13,7 @@ export function FinalCta() {
   const { finalCta } = landing;
 
   return (
-    <section aria-labelledby="cta-final-title" className="bg-canvas py-section">
+    <section data-section="final" aria-labelledby="cta-final-title" className="bg-canvas py-section">
       <Container>
         <div
           data-theme="dark"
@@ -37,7 +37,7 @@ export function FinalCta() {
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-lg text-fg-2">{finalCta.subtitle}</p>
           <div className="mt-9 flex justify-center">
-            <Button href={finalCta.cta.href} size="lg">
+            <Button href={finalCta.cta.href} size="lg" cta="install">
               {finalCta.cta.label}
             </Button>
           </div>

@@ -8,6 +8,7 @@ export function HowItWorks() {
 
   return (
     <Section
+      section="how"
       id={howItWorks.id}
       titleId="como-funciona-title"
       title={howItWorks.title}

@@ -11,7 +11,7 @@ export function Accountants() {
   const { accountants } = landing;
 
   return (
-    <section aria-labelledby="contadores-title" className="bg-canvas py-section">
+    <section data-section="accountants" aria-labelledby="contadores-title" className="bg-canvas py-section">
       <Container>
         <div className="card-hover grid gap-10 rounded-[2rem] border border-accent/40 bg-surface-2 p-6 sm:p-10 lg:grid-cols-2 lg:gap-16 lg:p-14">
           <div>
@@ -36,7 +36,7 @@ export function Accountants() {
               ))}
             </ul>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Button href={accountants.cta.href} variant="secondary" size="md">
+              <Button href={accountants.cta.href} variant="secondary" size="md" cta="accountant">
                 {accountants.cta.label}
               </Button>
               <p className="text-sm text-muted-2">{accountants.ctaNote}</p>

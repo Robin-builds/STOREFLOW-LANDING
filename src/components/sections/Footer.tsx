@@ -15,13 +15,13 @@ export function Footer() {
 
   // Enlaces externos del pie; todos salen de URLS (Principio II)
   const links = [
-    { label: footer.loginLabel, href: URLS.webAppLogin },
+    { label: footer.loginLabel, href: URLS.dashboard },
     { label: footer.contactLabel, href: URLS.whatsappGeneral },
     { label: footer.privacyLabel, href: URLS.privacyPolicy },
   ];
 
   return (
-    <footer className="bg-deep">
+    <footer data-section="footer" className="bg-deep">
       <Container className="flex flex-col gap-8 py-12 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <Logo size="footer" />
@@ -52,10 +52,7 @@ export function Footer() {
 
       <div className="border-t border-line">
         <Container className="flex flex-col gap-2 py-6 text-sm text-muted-2 sm:flex-row sm:justify-between">
-          <a href={URLS.chileapps} target="_blank" rel="noopener noreferrer" className={linkClass}>
-            {footer.byline}
-            <span className="sr-only"> {a11y.newTab}</span>
-          </a>
+          <p>{footer.byline}</p>
           <p>© {BUILD_YEAR}</p>
         </Container>
       </div>

@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "es_CL",
-    siteName: "StoreFlow",
+    siteName: landing.brand.wordmark.accessibleName,
     title: landing.meta.title,
     description: landing.meta.description,
     url: "/",

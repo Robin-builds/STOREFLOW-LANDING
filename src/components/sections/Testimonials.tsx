@@ -11,7 +11,7 @@ export function Testimonials() {
   if (testimonials.items.length === 0) return null;
 
   return (
-    <Section titleId="testimonios-title" title={testimonials.title} tone="canvas">
+    <Section section="testimonials" titleId="testimonios-title" title={testimonials.title} tone="canvas">
       <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {testimonials.items.map((t) => (
           <li key={t.name}>

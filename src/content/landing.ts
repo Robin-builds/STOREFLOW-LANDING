@@ -32,7 +32,8 @@ export type IconName =
 
 export type Cta = { label: string; href: string };
 export type Item = { icon: IconName; title: string; description: string };
-export type Faq = { question: string; answer: string };
+// link: enlace opcional al final de la respuesta
+export type Faq = { question: string; answer: string; link?: Cta };
 export type Testimonio = { quote: string; name: string; business: string };
 export type Screenshot = {
   src: `/screens/${string}`;
@@ -59,26 +60,26 @@ export type HeroScreens =
 /* URLs: cambiar aquí actualiza todos los botones y enlaces            */
 /* ------------------------------------------------------------------ */
 
-// PLACEHOLDER: número de WhatsApp real en formato internacional, sin "+" ni espacios.
-const WHATSAPP_NUMBER = "56900000000";
+// WhatsApp vigente de Almaceo, en formato internacional, sin "+" ni espacios (spec 005, S-3).
+const WHATSAPP_NUMBER = "56957596588";
 
 // wa.me abre WhatsApp (app o web) con el mensaje ya escrito; el texto debe ir codificado.
 const whatsappLink = (message: string) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
 export const URLS = {
-  // PLACEHOLDER: dominio provisorio de Vercel; reemplazar por el dominio final.
-  site: "https://storeflow-landing-eight.vercel.app",
-  // Hoy apunta a la prueba cerrada; cambiar a la ficha de producción cuando esté publicada.
-  googlePlay: "https://play.google.com/apps/testing/cl.storeflow.app",
+  // Dirección pública. La antigua redirige aquí (next.config.ts).
+  site: "https://conoce.almaceo.cl",
+  // Ficha pública. scripts/gate-publish.mjs impide publicar mientras no abra sin sesión (FR-013).
+  googlePlay: "https://play.google.com/store/apps/details?id=cl.almaceo.app",
   whatsappNumber: WHATSAPP_NUMBER,
-  whatsappContador: whatsappLink("Hola, soy contador y quiero saber más de StoreFlow"),
-  whatsappGeneral: whatsappLink("Hola, quiero saber más de StoreFlow"),
-  // PLACEHOLDER: URL real de la política de privacidad.
-  privacyPolicy: "https://chileapps.cl/privacidad",
-  chileapps: "https://chileapps.cl",
-  // Inicio de sesión de la versión web (dashboard) para usuarios existentes
-  webAppLogin: "https://stockflow-web-eight.vercel.app/login",
+  whatsappContador: whatsappLink("Hola, soy contador y quiero saber más de Almaceo"),
+  whatsappGeneral: whatsappLink("Hola, quiero saber más de Almaceo"),
+  // POR CONFIRMAR (spec 005, A-4): la guarda de publicación también exige que responda.
+  privacyPolicy: "https://almaceo.cl/privacidad",
+  // Panel web, para quienes ya tienen cuenta
+  dashboard: "https://almaceo.cl/dashboard",
+  plans: "https://almaceo.cl/planes",
 } as const;
 
 /* ------------------------------------------------------------------ */
@@ -89,22 +90,22 @@ const ctaPrincipal: Cta = { label: "Pruébala gratis", href: URLS.googlePlay };
 
 export const landing = {
   meta: {
-    title: "StoreFlow · Control de inventario desde el celular para pymes",
+    title: "Almaceo · Deja de adivinar cuánto stock te queda",
     description:
-      "Controla el stock de todas tus bodegas desde el celular, aunque no tengas internet. Cada entrada y salida queda registrada con quién la hizo y cuándo. Pruébala gratis en Android.",
-    ogImageAlt: "StoreFlow: controla tu stock desde el celular, aunque no haya internet",
+      "Anota lo que entra y lo que sale desde tu celular, con o sin señal. Almaceo lleva la cuenta y te muestra qué está por acabarse. Pruébala gratis en Android.",
+    ogImageAlt: "Almaceo: deja de adivinar cuánto stock te queda",
   },
 
-  // Wordmark igual al de la app: "STORE" en cian y "FLOW" en naranja (DashboardScreen.kt)
+  // Wordmark de almaceo.cl: "ALMA" y "CEO", cada parte con su token de color
   brand: {
-    wordmark: { first: "STORE", second: "FLOW", accessibleName: "StoreFlow" },
+    wordmark: { first: "ALMA", second: "CEO", accessibleName: "Almaceo" },
   },
 
   // Textos de apoyo para accesibilidad (no visibles, pero también son copy)
   a11y: {
     newTab: "(se abre en una pestaña nueva)",
     step: "Paso",
-    home: "StoreFlow, ir al inicio",
+    home: "Almaceo, ir al inicio",
     skip: "Saltar al contenido",
     themeToggle: "Modo oscuro",
   },
@@ -112,73 +113,66 @@ export const landing = {
   nav: {
     cta: ctaPrincipal,
     // Acceso utilitario para usuarios existentes: no es conversión (Principio II)
-    login: { label: "Ingresar", href: URLS.webAppLogin } satisfies Cta,
+    login: { label: "Ingresar", href: URLS.dashboard } satisfies Cta,
   },
 
   hero: {
-    eyebrow: "Control de inventario para pymes",
-    title: "Controla tu stock desde el celular, aunque no haya internet",
+    eyebrow: "Inventario para negocios con bodega",
+    title: "Deja de adivinar cuánto stock te queda",
     subtitle:
-      "Registra cada entrada y salida y StoreFlow calcula el stock solo. Sabes qué tienes, en qué bodega y quién lo movió.",
+      "Anota lo que entra y lo que sale desde tu celular, con o sin señal. Almaceo lleva la cuenta y te muestra qué está por acabarse.",
     primary: ctaPrincipal,
     secondary: { label: "Ver cómo funciona", href: "#como-funciona" },
-    note: "Gratis para empezar · App para Android",
-    loginLine: { text: "¿Ya usas StoreFlow?", link: "Ingresa a la versión web" },
+    note: "Gratis para siempre con 1 bodega · App para Android",
+    // No nombra la "versión web": el panel es función pagada y exigiría decirlo aquí (FR-004)
+    loginLine: { text: "¿Ya tienes cuenta?", link: "Ingresar" },
     /*
-     * Recorrido del teléfono (spec 003): capturas REALES en /public/screens/ (Principio I).
-     * Las leyendas siguen "Cómo funciona" y los beneficios ya publicados.
-     * El alt describe solo lo que se ve. La app no muestra quién hizo cada movimiento:
-     * nada asociado a historial.png puede decir "quién movió qué". La tarjeta "próximos a
-     * vencer" de inicio.png tiene datos de prueba: no se menciona en alt ni leyenda.
+     * Recorrido del teléfono (spec 003): capturas REALES en /public/screens/ (Principio I),
+     * tomadas con una cuenta Free: sin funciones pagadas ni la marca anterior (FR-019).
+     * El alt describe solo lo que se ve; se revisa al recibir cada captura (T043).
+     * La app no muestra la autoría de los movimientos: ningún texto puede insinuarla.
      * La primera pantalla es la imagen principal del hero (LCP) y la única visible sin JS.
      */
     screens: [
       {
         src: "/screens/inicio.png",
-        alt: "Pantalla de inicio de StoreFlow de la Bodega Principal, con productos bajo stock mínimo, productos, bodegas, historial y usuarios",
+        alt: "Pantalla de inicio de Almaceo",
         width: 1080,
         height: 2340,
-        caption: "Ve tu bodega de un vistazo",
-      },
-      {
-        src: "/screens/bodega.png",
-        alt: "Lista de bodegas de una empresa en StoreFlow, con su ciudad y la bodega activa marcada",
-        width: 1080,
-        height: 2340,
-        caption: "Crea tus bodegas",
+        caption: "Ve cuánto tienes de un vistazo",
       },
       {
         src: "/screens/escanear.png",
-        alt: "Escáner de StoreFlow leyendo con la cámara del celular el código de barras de una caja de producto",
+        alt: "Escáner de Almaceo leyendo con la cámara del celular el código de barras de una caja de producto",
         width: 1080,
         height: 2340,
         caption: "Escanea tus productos",
       },
       {
         src: "/screens/movimiento.png",
-        alt: "Diálogo de StoreFlow para registrar la salida de 12 unidades de un producto, con 151 disponibles y razón «Despacho a local»",
+        alt: "Diálogo de Almaceo para registrar la salida de 12 unidades de un producto, con 151 disponibles y razón «Despacho a local»",
         width: 1080,
         height: 2340,
-        caption: "Registra entradas y salidas",
+        caption: "Anota lo que entra y lo que sale",
       },
       {
         src: "/screens/alerta-stock.png",
-        alt: "Alertas de StoreFlow con productos bajo stock mínimo, su stock actual y su mínimo",
+        alt: "Alertas de Almaceo con productos bajo stock mínimo, su stock actual y su mínimo",
         width: 1080,
         height: 2340,
         caption: "Revisa qué está por acabarse",
       },
       {
         src: "/screens/historial.png",
-        alt: "Historial de movimientos de StoreFlow con entradas, SKU, cantidad, motivo y fecha",
+        alt: "Historial de movimientos de Almaceo con entradas, SKU, cantidad, motivo y fecha",
         width: 1080,
         height: 2340,
-        caption: "Cada movimiento queda registrado",
+        caption: "Mira qué pasó con cada producto",
       },
     ] satisfies HeroScreens,
     // Textos de control y accesibilidad del recorrido (no todos visibles, pero son copy)
     carousel: {
-      regionLabel: "Recorrido por las pantallas de StoreFlow",
+      regionLabel: "Recorrido por las pantallas de Almaceo",
       roleDescription: "carrusel",
       slideRoleDescription: "pantalla",
       slideLabel: (n: number, total: number) => `${n} de ${total}`,
@@ -195,105 +189,72 @@ export const landing = {
 
   // Hechos verificables del producto; nunca métricas de tracción (Principio I)
   credibility: {
-    title: "Lo que puedes esperar de StoreFlow",
+    title: "Lo que puedes esperar de Almaceo",
     items: [
       {
         icon: "offline",
-        title: "Funciona sin internet",
-        description: "Registra en la bodega aunque no haya señal.",
+        title: "Con o sin señal",
+        description: "Anota en la bodega aunque no llegue internet.",
+      },
+      {
+        icon: "scan",
+        title: "La cámara es tu lector de códigos",
+        description: "Escanea códigos de barras y QR con el celular.",
       },
       {
         icon: "history",
-        title: "Historial que no se puede editar",
-        description: "Cada movimiento queda con usuario y fecha.",
+        title: "El historial no se borra",
+        description: "Cada movimiento queda anotado con su fecha y nadie puede editarlo.",
       },
       {
         icon: "flag",
         title: "Hecho en Chile",
-        description: "Desarrollado por chileapps.cl.",
-      },
-      {
-        icon: "shield",
-        title: "Datos aislados por empresa",
-        description: "Tu información no se mezcla con la de otros negocios.",
+        description: "Pensado para pymes chilenas.",
       },
     ] satisfies Item[],
   },
 
+  // Tres dolores y tres resultados, emparejados por posición (spec 005, FR-002)
   problems: {
-    title: "¿Te suena conocido?",
-    intro: "Lo que pasa en muchas bodegas cuando el stock se lleva de memoria.",
+    title: "¿Cuánto te cuesta no saber?",
+    intro: "Pasa cuando el stock se lleva de memoria, en un cuaderno o en una planilla.",
     items: [
       {
-        icon: "notebook",
-        title: "No sabes cuánto tienes de verdad",
-        description: "Planillas desactualizadas, un cuaderno y el clásico «creo que quedan».",
+        icon: "warehouse",
+        title: "«¿Queda?»",
+        description: "Y hay que ir a la bodega a mirar.",
       },
       {
         icon: "alert",
-        title: "Te enteras del quiebre cuando el cliente pide",
-        description: "Recién cuando alguien pregunta por un producto descubres que se acabó.",
-      },
-      {
-        icon: "calendar",
-        title: "Productos que se vencen en la bodega",
-        description: "Lo que llegó primero queda al fondo y se pierde antes de venderse.",
+        title: "Se acabó y no sabías.",
+        description: "Te enteras cuando el cliente ya se fue.",
       },
       {
         icon: "trend-down",
-        title: "Mermas que nadie sabe explicar",
-        description: "Falta mercadería y no hay cómo saber cuándo salió ni quién la sacó.",
-      },
-      {
-        icon: "users",
-        title: "Todo depende de una persona",
-        description: "Si el encargado no está, nadie sabe qué hay ni dónde está.",
-      },
-      {
-        icon: "offline",
-        title: "Internet que falla justo en la bodega",
-        description: "La señal no llega al fondo y el registro queda «para después».",
+        title: "Falta mercadería.",
+        description: "Nadie recuerda cuándo salió ni por qué.",
       },
     ] satisfies Item[],
   },
 
   benefits: {
-    title: "Lo que cambia con StoreFlow",
-    intro: "Menos adivinar, más certeza sobre lo que tienes.",
+    title: "Con Almaceo lo sabes",
+    intro: "Tres respuestas en tu celular, cuando las necesitas.",
     items: [
       {
         icon: "warehouse",
-        title: "Sabes qué tienes y dónde",
-        description: "Stock por producto y por bodega, al día, en tu celular.",
+        title: "Cuánto tienes.",
+        description: "Cada entrada suma y cada salida resta. El stock se calcula solo.",
       },
       {
         icon: "alert",
-        title: "No te quedas sin stock",
-        description:
-          "Ves de inmediato qué productos están en stock bajo o crítico, antes de que el cliente los pida.",
-      },
-      {
-        icon: "calendar",
-        title: "Pierdes menos por vencimiento",
-        description:
-          "Registra lotes y fechas de vencimiento, y saca primero lo que vence primero.",
+        title: "Qué reponer.",
+        description: "Pones un mínimo por producto y ves cuáles quedaron por debajo.",
       },
       {
         icon: "history",
-        title: "Sabes quién movió qué",
-        description:
-          "Cada entrada y salida queda con usuario y fecha, y nadie la puede modificar.",
-      },
-      {
-        icon: "offline",
-        title: "Trabajas aunque no haya señal",
-        description:
-          "Registra sin internet; tus datos se guardan solos cuando vuelve la conexión.",
-      },
-      {
-        icon: "monitor",
-        title: "Revisas desde el computador",
-        description: "Consulta tu stock en un reporte web, sin tener el celular a mano.",
+        title: "Qué pasó.",
+        description: "Cada salida queda en el historial con su fecha y su motivo.",
       },
     ] satisfies Item[],
   },
@@ -301,69 +262,66 @@ export const landing = {
   howItWorks: {
     id: "como-funciona",
     title: "Cómo funciona",
-    intro: "Tres pasos y tu inventario queda al día.",
+    intro: "Tres pasos y estás anotando.",
     steps: [
       {
-        icon: "warehouse",
-        title: "Crea tu bodega",
-        description:
-          "Descarga la app, crea tu empresa y agrega una o varias bodegas. Si trabajas con más personas, invítalas.",
+        icon: "users",
+        title: "Crea tu cuenta",
+        description: "Descarga la app y regístrate. Tu primera bodega queda lista al crear la cuenta.",
       },
       {
         icon: "scan",
-        title: "Carga tus productos escaneando",
-        description:
-          "La cámara del celular lee códigos de barras y QR. Con la linterna funciona incluso con poca luz.",
+        title: "Carga tus productos con la cámara",
+        description: "Apunta al código de barras o QR de cada producto y agrégalo. La linterna ayuda si hay poca luz.",
       },
       {
         icon: "history",
-        title: "Registra entradas y salidas",
-        description:
-          "Cada vez que llega o sale mercadería, lo anotas en segundos. El stock se actualiza solo.",
+        title: "Anota lo que entra y lo que sale",
+        description: "Cuando llega o sale mercadería, la anotas en segundos y el stock se ajusta.",
       },
     ] satisfies Item[],
   },
 
   useCases: {
     title: "Hecho para negocios con bodega",
-    intro: "Si mueves mercadería física, StoreFlow te sirve.",
+    intro: "Si mueves mercadería física, Almaceo te sirve.",
+    // pillar: resultado que sostiene cada caso (1 cuánto tienes, 2 qué reponer, 3 qué pasó)
     items: [
       {
+        pillar: 2,
         icon: "store",
         title: "Minimarket",
-        description:
-          "Muchos productos y reposición diaria. Controla vencimientos por lote y ve qué está por acabarse.",
+        description: "Revisa qué reponer antes de hacer el pedido.",
       },
       {
+        pillar: 1,
         icon: "tool",
         title: "Ferretería",
-        description:
-          "Cientos de códigos parecidos. Escanea en vez de buscar en la lista y ten claro qué hay en bodega y qué en el local.",
+        description: "Escanea el código en vez de buscar entre nombres parecidos.",
       },
       {
+        pillar: 3,
         icon: "truck",
         title: "Distribuidora",
-        description:
-          "Mercadería que entra y sale todo el día. Cada despacho queda registrado con quién lo hizo y cuándo.",
+        description: "Cada despacho queda anotado con su fecha y su motivo.",
       },
       {
+        pillar: 1,
         icon: "warehouse",
         title: "Bodega",
-        description:
-          "Varias personas moviendo stock en distintos turnos. Cada movimiento queda con usuario y fecha, aunque no haya señal.",
+        description: "Registra al fondo de la bodega, aunque no llegue la señal.",
       },
-    ] satisfies Item[],
+    ] satisfies (Item & { pillar: 1 | 2 | 3 })[],
   },
 
   accountants: {
     eyebrow: "Para contadores",
-    title: "¿Asesoras pymes? Recomiéndales un inventario que sí van a llevar",
-    body: "Cuando el inventario vive en un cuaderno, cerrar el mes es adivinar. Con StoreFlow cada movimiento queda registrado y el stock sale de los movimientos, no de la memoria.",
+    title: "Tus clientes pueden llegar a fin de mes con el inventario anotado",
+    body: "Cuando el inventario vive en un cuaderno, cerrar el mes es adivinar. Con Almaceo cada movimiento queda anotado y el stock sale de los movimientos, no de la memoria.",
     reasons: [
-      "Historial de entradas y salidas que no se puede modificar, con usuario y fecha.",
-      "Stock por bodega calculado a partir de los movimientos, no anotado a mano.",
-      "Reporte web para revisar el inventario desde el computador.",
-      "Fácil de adoptar: funciona en el celular Android que ya tienen, aunque no haya internet.",
+      "Entradas y salidas anotadas con su fecha, sin poder editarlas.",
+      "Stock calculado a partir de los movimientos, no anotado a mano.",
+      "Funciona en el celular Android que ya tienen, con o sin internet.",
     ],
     cta: { label: "Soy contador", href: URLS.whatsappContador } satisfies Cta,
     ctaNote: "Te respondemos por WhatsApp.",
@@ -381,56 +339,56 @@ export const landing = {
       {
         question: "¿Funciona sin internet?",
         answer:
-          "Sí. Puedes registrar entradas y salidas sin conexión. Todo queda guardado en el celular y se respalda solo cuando vuelve internet.",
+          "Sí. Puedes anotar entradas y salidas sin conexión. Todo queda guardado en el celular y se respalda solo cuando vuelve internet.",
       },
       {
         question: "¿Cuánto cuesta?",
         answer:
-          "Puedes empezar gratis. También hay planes pagados para negocios con más necesidades.",
+          "Puedes empezar gratis, con 1 bodega. En el plan gratis ves los últimos 90 días del historial. También hay planes pagados para negocios con más necesidades.",
+        link: { label: "Ver planes", href: URLS.plans },
       },
       {
         question: "¿Sirve en iPhone?",
         answer:
-          "Hoy no. StoreFlow está disponible solo para celulares Android, en Google Play.",
+          "Hoy no. Almaceo está disponible solo para celulares Android, en Google Play.",
       },
       {
         question: "¿Puedo tener varias bodegas y usuarios?",
         answer:
-          "Sí. Tu empresa puede tener varias bodegas y varios usuarios, y cada movimiento queda registrado con quién lo hizo y cuándo.",
+          "El plan gratis incluye 1 bodega y hasta dos usuarios. Más bodegas, más usuarios, panel web y exportar a Excel: En planes pagados.",
       },
       {
         question: "¿Dónde quedan mis datos?",
         answer:
-          "Se guardan en tu celular y, cuando hay conexión, se respaldan en servidores seguros. Los datos de tu empresa están separados de los de cualquier otra y solo los ven los usuarios que tú invitas.",
+          "Se guardan en tu celular y, cuando hay conexión, se respaldan en servidores seguros. Los datos de tu empresa están separados de los de cualquier otra.",
       },
       {
         question: "¿Emite boletas o facturas?",
         answer:
-          "No. StoreFlow es para controlar tu inventario y hoy no emite boletas ni facturas.",
+          "No. Almaceo es para controlar tu inventario y hoy no emite boletas ni facturas.",
       },
       {
         question: "¿Necesito un lector de códigos de barras?",
         answer:
           "No. Usas la cámara del celular, que lee códigos de barras y QR. Incluye linterna para bodegas con poca luz.",
       },
-    ] satisfies Faq[],
+    ] as Faq[],
   },
 
   finalCta: {
-    title: "Empieza hoy a saber cuánto stock tienes",
-    subtitle:
-      "Descarga StoreFlow en tu celular Android y crea tu primera bodega hoy mismo.",
+    title: "Parte hoy con tu primer producto",
+    subtitle: "Instala Almaceo en tu celular Android y anota tu primer movimiento hoy.",
     cta: ctaPrincipal,
-    note: "Gratis para empezar · Disponible en Google Play",
+    note: "Gratis para siempre con 1 bodega · Disponible en Google Play",
   },
 
   footer: {
-    navLabel: "Enlaces de StoreFlow",
+    navLabel: "Enlaces de Almaceo",
     tagline: "Control de inventario para pymes chilenas.",
-    byline: "StoreFlow by chileapps.cl",
+    byline: "Almaceo · Hecho en Chile",
     contactLabel: "Contacto",
     privacyLabel: "Política de privacidad",
-    loginLabel: "Ingresar a la versión web",
+    loginLabel: "Ingresar",
     themeLabel: "Tema",
   },
 };

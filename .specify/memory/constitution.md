@@ -1,18 +1,17 @@
 <!--
 Sync Impact Report
-- Versión: 1.0.0 → 1.1.0 (MINOR: se amplían materialmente reglas existentes)
+- Versión: 1.1.0 → 1.2.0 (MINOR: se amplía materialmente el Principio I)
+- Aprobada por el owner el 2026-12-23 (spec 005-landing-almaceo)
+- El producto pasa a llamarse Almaceo en el título y las reglas.
 - Principios modificados:
-  - II. Una conversión principal: + regla para accesos utilitarios ("Ingresar")
-  - III. Contenido separado de la presentación: + tokens de marca derivados de `ui/theme/` de la app Android
-  - V. Mobile-first y accesible: contraste AA ahora exigido en tema claro Y oscuro
+  - I. Veracidad: + no afirmar quién hizo cada movimiento; + toda función fuera de Free lo indica en su bloque
 - Secciones añadidas: ninguna
 - Secciones eliminadas: ninguna
-- Impacto en specs existentes: 001-storeflow-landing no tiene tema oscuro (incumple V) y su paleta
-  no se ha verificado contra `ui/theme/` (III). Requiere spec de seguimiento.
+- Impacto en specs existentes: los textos de 001 a 004 quedan reemplazados por la spec 005.
 - TODOs: ninguno
 -->
 
-# StoreFlow Landing Constitution
+# Almaceo Landing Constitution
 
 ## Core Principles
 
@@ -20,6 +19,8 @@ Sync Impact Report
 - Todo lo que la landing afirma MUST existir hoy en la app publicada en Google Play.
 - MUST NOT incluir métricas de tracción, testimonios, logos de clientes, sellos de prensa ni precios que no sean reales y verificables.
 - La sección de testimonios MUST renderizarse solo si el array `testimonios` contiene datos reales.
+- MUST NOT afirmarse que la app muestra quién hizo cada movimiento mientras no lo muestre.
+- Toda función que el plan Free no incluya MUST indicarlo en el mismo bloque.
 - Funcionalidades fuera de alcance (órdenes de compra, facturación/boletas/DTE/SII, iPhone, alertas por WhatsApp, importación desde Excel, integraciones, precios con montos) MUST NOT mencionarse ni insinuarse. Si una FAQ las toca, la respuesta MUST decir con honestidad que hoy no están disponibles.
 
 **Justificación:** el canal de crecimiento son los contadores, cuya confianza es el activo principal. Una afirmación falsa en la landing invalida toda la estrategia de canal.
@@ -73,7 +74,7 @@ Sync Impact Report
 ## Restricciones técnicas
 
 - Stack: Next.js (App Router) + TypeScript (strict) + Tailwind CSS, deploy en Vercel.
-- Proyecto independiente del dashboard `stockflow-web`; no comparten código ni dependencias.
+- Proyecto independiente del panel web de Almaceo (repo `stockflow-web`); no comparten código ni dependencias.
 - Server Components por defecto.
 - Antes de usar una API de Next.js o Tailwind, su firma y sintaxis MUST verificarse contra la versión instalada (Context7 o docs oficiales). MUST NOT asumirse Tailwind v3 vs v4.
 - Metadata obligatoria: title, description, Open Graph, `lang="es-CL"`.
@@ -97,4 +98,4 @@ Sync Impact Report
   - MINOR: se agrega un principio o sección, o se amplía materialmente una regla.
   - PATCH: aclaraciones de redacción sin cambio de significado.
 
-**Version**: 1.1.0 | **Ratified**: 2026-11-07 | **Last Amended**: 2026-11-08
+**Version**: 1.2.0 | **Ratified**: 2026-11-07 | **Last Amended**: 2026-12-23

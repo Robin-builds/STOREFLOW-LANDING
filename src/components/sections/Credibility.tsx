@@ -10,7 +10,7 @@ export function Credibility() {
   const { credibility } = landing;
 
   return (
-    <section aria-labelledby="credibilidad-title" className="bg-surface-2">
+    <section data-section="credibility" aria-labelledby="credibilidad-title" className="bg-surface-2">
       <Container className="py-10 sm:py-12">
         <h2 id="credibilidad-title" className="sr-only">
           {credibility.title}
