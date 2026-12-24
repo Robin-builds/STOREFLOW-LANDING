@@ -12,7 +12,7 @@ Todos viven en `URLS` dentro de `src/content/landing.ts` (Principio II). Estado 
 | Soy contador | Bloque de contadores | `https://wa.me/56957596588?text=…` (Almaceo en el mensaje) | pestaña nueva | por probar (SC-013) |
 | Contacto | Pie | `https://wa.me/56957596588?text=…` | pestaña nueva | por probar |
 | Ver planes | Pregunta de costo | `https://almaceo.cl/planes` | pestaña nueva | 200 |
-| Política de privacidad | Pie | A-4: se asume `https://almaceo.cl/privacidad` | pestaña nueva | **404: bloquea** |
+| Política de privacidad | Pie | `https://robin-builds.github.io/almaceo-legal/` | pestaña nueva | 200 |
 
 Notas:
 
@@ -59,8 +59,9 @@ usan `URLS.site`.
 
 1. Enmienda 1.2.0 aprobada y aplicada.
 2. Ficha de Google Play de `cl.almaceo.app` pública (SC-011).
-3. URL pública de privacidad definida y respondiendo 200 (A-4).
-4. Dominio nuevo respondiendo 200 (A-3). El DNS se prepara antes, pero el dominio se asigna al proyecto de
+3. URL pública de privacidad respondiendo 200 (A-4, cumplida).
+4. Dominio nuevo respondiendo 200 (A-3). Hoy `conoce.almaceo.cl` está en el proyecto `storeflow-official-site` y
+   redirige (307, temporal) a almaceo.cl. Al publicar se quita de ahí y se agrega al proyecto `storeflow-landing`. El DNS se prepara antes, pero el dominio se asigna al proyecto de
    Vercel **justo antes de fusionar**: mientras tanto mostraría la landing antigua. Si no respondiera al
    fusionar, el 308 (que los navegadores guardan) llevaría a un sitio caído; por eso lo revisa la guarda.
 5. 5 capturas nuevas en `public/screens/` (S-5, SC-015).

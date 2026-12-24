@@ -45,7 +45,7 @@ En el HTML cada tarjeta lleva `data-pillar="n"` (ver [contracts/landing-content.
 | `whatsappContador` / `whatsappGeneral` | `wa.me/56957596588?text=…` nombrando Almaceo | FR-014 |
 | `dashboard` | `https://almaceo.cl/dashboard` | FR-015 |
 | `plans` | `https://almaceo.cl/planes` | FR-016 |
-| `privacyPolicy` | Por confirmar (A-4); hoy `https://almaceo.cl/privacidad` responde 404 | FR-017 |
+| `privacyPolicy` | `https://robin-builds.github.io/almaceo-legal/` | FR-017 (A-4) |
 
 Se eliminan `chileapps` y `webAppLogin`.
 

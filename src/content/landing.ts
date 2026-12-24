@@ -75,8 +75,8 @@ export const URLS = {
   whatsappNumber: WHATSAPP_NUMBER,
   whatsappContador: whatsappLink("Hola, soy contador y quiero saber más de Almaceo"),
   whatsappGeneral: whatsappLink("Hola, quiero saber más de Almaceo"),
-  // POR CONFIRMAR (spec 005, A-4): la guarda de publicación también exige que responda.
-  privacyPolicy: "https://almaceo.cl/privacidad",
+  // Texto oficial, publicado desde el repo almaceo-legal. La guarda exige que responda (FR-017).
+  privacyPolicy: "https://robin-builds.github.io/almaceo-legal/",
   // Panel web, para quienes ya tienen cuenta
   dashboard: "https://almaceo.cl/dashboard",
   plans: "https://almaceo.cl/planes",

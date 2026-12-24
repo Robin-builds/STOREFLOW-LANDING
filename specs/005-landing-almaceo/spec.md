@@ -6,7 +6,7 @@
 
 **Created**: 2026-12-23
 
-**Status**: Draft. Tiene 2 decisiones pendientes del owner, todas con supuesto explícito (ver Aclaraciones)
+**Status**: Implementada. Sin decisiones pendientes; la publicación espera el acceso a producción en Google Play.
 
 **Input**: "La landing está mal enfocada: está en la otra marca y solo reproduce lo mismo que la web. Quiero rehacerla manteniendo el layout y las funcionalidades más importantes, pero desde la propuesta de valor. La web nueva es almaceo.cl."
 
@@ -271,5 +271,5 @@ Cada una tiene un supuesto con el que se puede avanzar. Ninguna se cierra con un
   | Premium | Sin límite | Sin límite | Sí | Sí | Sin límite |
 
   La tabla no incluye el panel web: sigue como función pagada según FR-004.
-- **A-3. Dirección pública.** Se asume un subdominio de almaceo.cl, por ejemplo `conoce.almaceo.cl`.
-- **A-4. Política de privacidad.** El texto de Almaceo existe en el repo `almaceo-legal`, pero `almaceo.cl/privacidad` no está publicada. Falta confirmar en qué dirección pública se enlaza; FR-017 bloquea la publicación hasta tenerla.
+- **A-3. Dirección pública.** Resuelta: `conoce.almaceo.cl`, configurada en Vercel.
+- **A-4. Política de privacidad.** Resuelta: `https://robin-builds.github.io/almaceo-legal/`, el texto del repo `almaceo-legal`, ya público.
