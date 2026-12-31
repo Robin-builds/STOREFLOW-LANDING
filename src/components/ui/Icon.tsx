@@ -46,41 +46,6 @@ const paths: Record<IconName, React.ReactNode> = {
       <path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 20a6.5 6.5 0 0 0-3-5.5" />
     </>
   ),
-  flag: (
-    <>
-      <path d="M5 21V4" />
-      <path d="M5 4h13l-2.5 4L18 12H5" />
-    </>
-  ),
-  store: (
-    <>
-      <path d="M3 9l1.5-5h15L21 9" />
-      <path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0" />
-      <path d="M5 11.5V20h14v-8.5" />
-      <path d="M10 20v-5h4v5" />
-    </>
-  ),
-  tool: (
-    <path d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-1 1-6.5-.5L6 21a2.1 2.1 0 0 1-3-3l7.5-7.5L10 4l1-1 1.7 1.3a4 4 0 0 0 2 2Z" />
-  ),
-  truck: (
-    <>
-      <path d="M2 6h12v10H2z" />
-      <path d="M14 10h4l3 3v3h-7" />
-      <circle cx="6" cy="18" r="2" />
-      <circle cx="17" cy="18" r="2" />
-    </>
-  ),
-  shirt: <path d="M8 3 4 5.5 2.5 10 6 11v10h12V11l3.5-1L20 5.5 16 3a4 4 0 0 1-8 0Z" />,
-  gear: (
-    <>
-      <circle cx="12" cy="12" r="3" />
-      <circle cx="12" cy="12" r="7" />
-      <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" />
-    </>
-  ),
-  upload: <path d="M12 16V4M7 9l5-5 5 5M4 20h16" />,
-  download: <path d="M12 4v12M7 11l5 5 5-5M4 20h16" />,
   "trend-down": (
     <>
       <path d="m3 7 6 6 4-4 8 8" />

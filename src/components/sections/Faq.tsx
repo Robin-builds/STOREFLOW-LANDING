@@ -9,12 +9,12 @@ export function Faq() {
   const { faq, a11y } = landing;
 
   return (
-    <Section section="faq" titleId="faq-title" title={faq.title} tone="surface">
+    <Section section="faq" titleId="faq-title" title={faq.title} tone="canvas">
       <div className="mx-auto max-w-3xl divide-y divide-line rounded-card border border-line bg-surface-2 px-5 sm:px-8">
         {faq.items.map((item) => (
           <details key={item.question} className="group">
             {/* list-none + marcador webkit oculto: se reemplaza por el ícono +/- propio */}
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-3.5 text-left text-lg font-semibold text-fg [&::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer list-none items-center justify-between min-h-11 gap-4 py-1.5 text-left text-[15px] font-semibold sm:py-3.5 sm:text-lg text-fg [&::-webkit-details-marker]:hidden">
               {item.question}
               <span
                 aria-hidden="true"

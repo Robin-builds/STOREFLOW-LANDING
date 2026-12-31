@@ -13,7 +13,7 @@ export function HowItWorks() {
       title={howItWorks.title}
       tone="canvas"
     >
-      <ol className="relative grid gap-7 md:grid-cols-3 md:gap-8">
+      <ol className="relative grid gap-2.5 md:grid-cols-3 md:gap-8">
         {/* Línea que une los pasos en escritorio; pasa por el centro de los números (56px) */}
         <span
           aria-hidden="true"
@@ -23,13 +23,13 @@ export function HowItWorks() {
         {howItWorks.steps.map((step, i) => (
           <li key={step.title} className="card-hover card-ghost relative flex items-center gap-4 md:flex-col md:gap-0 md:text-center">
             {/* Número de paso con más peso visual: 56px, primario del tema */}
-            <span className="relative grid size-12 shrink-0 place-items-center md:size-14 rounded-full bg-primary text-2xl font-extrabold text-on-primary shadow-card">
+            <span className="relative grid size-8 shrink-0 place-items-center md:size-14 rounded-full bg-primary text-base md:text-2xl font-extrabold text-on-primary shadow-card">
               <span className="sr-only">{a11y.step} </span>
               {i + 1}
             </span>
             <div className="md:mt-4">
-              <h3 className="text-lg font-semibold text-fg md:text-xl">{step.title}</h3>
-              <p className="mt-0.5 max-w-xs text-fg-2 md:mt-1">{step.description}</p>
+              <h3 className="text-base font-semibold text-fg md:text-xl">{step.title}</h3>
+              <p className="max-w-xs text-sm text-fg-2 md:mt-1 md:text-base">{step.description}</p>
             </div>
           </li>
         ))}

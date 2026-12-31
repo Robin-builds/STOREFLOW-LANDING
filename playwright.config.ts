@@ -1,6 +1,6 @@
 import { defineConfig } from "@playwright/test";
 
-// Pruebas de navegador de la spec 005 (SC-009 y SC-017). Necesitan un build hecho:
+// Pruebas de navegador. Necesitan un build hecho:
 // `npm run verify` compila y las ejecuta; sueltas, `npm run build && npm run test:browser`.
 const PORT = 3100;
 

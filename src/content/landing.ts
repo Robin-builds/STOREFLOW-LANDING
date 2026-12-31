@@ -19,14 +19,6 @@ export type IconName =
   | "alert"
   | "offline"
   | "users"
-  | "flag"
-  | "store"
-  | "tool"
-  | "truck"
-  | "shirt"
-  | "gear"
-  | "upload"
-  | "download"
   | "trend-down";
 
 export type Cta = { label: string; href: string };
@@ -71,9 +63,8 @@ const whatsappLink = (message: string) =>
 export const URLS = {
   // Dirección pública. La antigua redirige aquí (next.config.ts).
   site: "https://conoce.almaceo.cl",
-  // Destino de "Pruébala gratis". TEMPORAL: pide la prueba por WhatsApp hasta que la ficha de Google Play
-  // sea pública. Ese día, cambiar por: https://play.google.com/store/apps/details?id=cl.almaceo.app
-  install: whatsappLink("Hola, quiero probar Almaceo gratis en mi celular Android"),
+  // Destino de "Prueba un mes gratis": la ficha de Google Play (spec 008, FR-009)
+  install: "https://play.google.com/store/apps/details?id=cl.almaceo.app",
   whatsappNumber: WHATSAPP_NUMBER,
   whatsappGeneral: whatsappLink("Hola, quiero saber más de Almaceo"),
   // Texto oficial, publicado desde el repo almaceo-legal. La guarda exige que responda (FR-017).
@@ -87,13 +78,16 @@ export const URLS = {
 /* Copy                                                                */
 /* ------------------------------------------------------------------ */
 
-const ctaPrincipal: Cta = { label: "Pruébala gratis", href: URLS.install };
+const ctaPrincipal: Cta = { label: "Prueba un mes gratis", href: URLS.install };
+
+// La bajada del hero es también la descripción para buscadores y al compartir
+const bajada =
+  "Almaceo es una app Android para controlar el stock de tu pyme. Anota lo que entra y lo que sale, con o sin internet.";
 
 export const landing = {
   meta: {
-    title: "Almaceo · Deja de adivinar cuánto stock te queda",
-    description:
-      "Anota lo que entra y lo que sale desde tu celular, con o sin señal. Almaceo lleva la cuenta y te muestra qué está por acabarse. Pruébala gratis en Android.",
+    title: "Almaceo · App Android para controlar el stock de tu pyme",
+    description: bajada,
     ogImageAlt: "Almaceo: deja de adivinar cuánto stock te queda",
   },
 
@@ -119,11 +113,10 @@ export const landing = {
   hero: {
     eyebrow: "Adiós al cuaderno y a la planilla",
     title: "Deja de adivinar cuánto stock te queda",
-    subtitle:
-      "Anota lo que entra y lo que sale desde tu celular, con o sin señal. Almaceo lleva la cuenta y te muestra qué está por acabarse.",
+    subtitle: bajada,
     primary: ctaPrincipal,
     secondary: { label: "Ver cómo funciona", href: "#como-funciona" },
-    note: "Gratis para siempre con 1 bodega · App para Android",
+    note: "Sin tarjeta. Después sigues gratis con 1 bodega.",
     // No nombra la "versión web": el panel es función pagada y exigiría decirlo aquí (FR-004)
     loginLine: { text: "¿Ya tienes cuenta?", link: "Ingresar" },
     /*
@@ -187,20 +180,20 @@ export const landing = {
     screenshotPending: "Captura pendiente",
   },
 
-  // Hechos verificables del producto; nunca métricas de tracción (Principio I)
-  credibility: {
-    title: "Lo que puedes esperar de Almaceo",
-    items: [
-      { icon: "offline", title: "Con o sin señal" },
-      { icon: "scan", title: "La cámara es tu lector de códigos" },
-      { icon: "history", title: "El historial no se edita" },
-      { icon: "flag", title: "Hecho en Chile" },
-    ] satisfies Omit<Item, "description">[],
+  // Prueba que se hace con lápiz y papel: sin campos ni botones (spec 008, FR-003)
+  tryIt: {
+    title: "¿Tienes claro tu stock? Haz la prueba",
+    steps: [
+      "Elige un producto que vendas harto.",
+      "Anota cuántos crees que quedan.",
+      "Ahora anda a contarlos.",
+    ],
+    punch: "¿No calzó? Imagina el resto.",
   },
 
   // Cada dolor con su resultado, en orden (spec 006, FR-004)
   problems: {
-    title: "¿Cuánto te cuesta no saber?",
+    title: "¿Por qué no calza?",
     intro: "Con Almaceo lo sabes",
     items: [
       {
@@ -212,7 +205,7 @@ export const landing = {
         result: {
           icon: "warehouse",
           title: "Cuánto tienes.",
-          description: "Cada entrada suma y cada salida resta. El stock se calcula solo.",
+          description: "Cada entrada suma y cada salida resta.",
         },
       },
       {
@@ -224,7 +217,7 @@ export const landing = {
         result: {
           icon: "alert",
           title: "Qué reponer.",
-          description: "Pones un mínimo por producto y ves cuáles quedaron por debajo.",
+          description: "Pones un mínimo y ves qué quedó por debajo.",
         },
       },
       {
@@ -236,10 +229,24 @@ export const landing = {
         result: {
           icon: "history",
           title: "Qué pasó.",
-          description: "Cada salida queda en el historial con su fecha y su motivo.",
+          description: "Cada salida queda con fecha y motivo.",
         },
       },
     ] satisfies Pair[],
+  },
+
+  // Hechos verificables del producto; nunca métricas de tracción ni autoría de movimientos (Principio I)
+  attributes: {
+    title: "Hecha para trabajar en bodega",
+    items: [
+      { title: "Funciona sin internet", description: "Se respalda cuando vuelve la señal." },
+      { title: "Escanea a oscuras", description: "El lector de códigos tiene linterna." },
+      {
+        title: "Suma a tu equipo",
+        description: "Tus operadores registran, tú ves todo lo que entra y sale. Gratis para 2 usuarios.",
+      },
+      { title: "Tu celular es el lector", description: "Lee códigos de barras y QR." },
+    ],
   },
 
   howItWorks: {
@@ -272,65 +279,86 @@ export const landing = {
     items: [
       {
         pillar: 2,
-        icon: "store",
         title: "Minimarket",
         situation: "Repones productos todos los días.",
         description: "Revisa qué reponer antes de hacer el pedido.",
       },
       {
         pillar: 1,
-        icon: "tool",
         title: "Ferretería",
         situation: "Cientos de códigos en la lista.",
         description: "Escanea el código en vez de buscar entre nombres parecidos.",
       },
       {
         pillar: 3,
-        icon: "truck",
         title: "Distribuidora",
         situation: "Despachos que salen todo el día.",
         description: "Cada despacho queda anotado con su fecha y su motivo.",
       },
       {
         pillar: 1,
-        icon: "warehouse",
         title: "Bodega",
         situation: "El celular pierde señal adentro.",
         description: "Registra al fondo de la bodega, aunque no llegue la señal.",
       },
       {
         pillar: 1,
-        icon: "shirt",
         title: "Tienda de ropa",
         situation: "Un modelo en muchas tallas.",
         description: "Crea características como talla y color, y mira cuánto queda.",
       },
       {
         pillar: 1,
-        icon: "gear",
         title: "Repuestos",
         situation: "Piezas casi iguales entre sí.",
         description: "Busca por código o escanéalo, y responde si queda.",
       },
-    ] satisfies (Item & { pillar: 1 | 2 | 3; situation: string })[],
+      {
+        pillar: 2,
+        title: "Pastelería",
+        situation: "Se acaba la harina a medio pedido.",
+        description: "Pon un mínimo a tus insumos y repón antes de quedar corto.",
+      },
+      {
+        pillar: 3,
+        title: "Verdulería",
+        situation: "Llegan cajas y sacos cada día.",
+        description: "Anota lo que entra y lo que sale, también la merma.",
+      },
+      {
+        pillar: 1,
+        title: "Heladería",
+        situation: "En verano un sabor vuela.",
+        description: "Anota los envases por sabor y mira cuál reponer.",
+      },
+      {
+        pillar: 2,
+        title: "Comida al paso",
+        situation: "Falta pan justo en la hora punta.",
+        description: "Antes de abrir, mira qué quedó bajo el mínimo.",
+      },
+    ] satisfies (Omit<Item, "icon"> & { pillar: 1 | 2 | 3; situation: string })[],
   },
 
-  // Panel web en producción. Usa planillas CSV: no prometer que se sube un archivo de Excel (Principio I)
-  webPanel: {
-    label: "En planes pagados",
-    title: "También desde el computador",
+  // Mes de prueba de Standard. El panel web usa planillas CSV: no prometer que se sube un Excel (Principio I)
+  month: {
+    title: "Tu primer mes, con todo lo de Standard",
     items: [
-      {
-        icon: "upload",
-        title: "Carga masiva",
-        description: "Crea todos tus productos de una vez con una planilla.",
-      },
-      {
-        icon: "download",
-        title: "Descarga",
-        description: "Baja productos y movimientos, listos para abrir en Excel.",
-      },
-    ] satisfies Item[],
+      "Varias bodegas",
+      "Hasta 10 usuarios, administradores u operadores",
+      "Panel web: carga masiva con planilla y descarga para Excel",
+    ],
+    note: "30 días, sin tarjeta. Después sigues gratis con 1 bodega y 2 usuarios, o eliges un plan.",
+    cta: ctaPrincipal,
+  },
+
+  // Oferta para los primeros 100. Cuando se agoten los cupos, poner active en false
+  founder: {
+    active: true,
+    title: "Sé Fundador: paga Standard, usa Premium",
+    items: ["Bodegas y usuarios sin límite", "Historial completo", "Lotes con fecha de vencimiento"],
+    condition: "Para los primeros 100 que contraten Standard, mientras sigan suscritos.",
+    cta: { label: "Quiero ser Fundador", href: URLS.plans } satisfies Cta,
   },
 
   // Principio I: se deja vacío hasta tener testimonios reales; vacío = sección oculta.
@@ -374,9 +402,9 @@ export const landing = {
           "No. Almaceo es para controlar tu inventario y hoy no emite boletas ni facturas.",
       },
       {
-        question: "¿Necesito un lector de códigos de barras?",
+        question: "¿Qué pasa cuando termina el mes gratis?",
         answer:
-          "No. Usas la cámara del celular, que lee códigos de barras y QR. Incluye linterna para bodegas con poca luz.",
+          "Pasas al plan gratis, sin cobros: 1 bodega, hasta dos usuarios y los últimos 90 días del historial. Si usaste más bodegas, las adicionales quedan solo para consulta. Para seguir con todo, eliges un plan pagado.",
       },
     ] as Faq[],
   },
@@ -384,7 +412,7 @@ export const landing = {
   finalCta: {
     title: "Parte hoy con tu primer producto",
     cta: ctaPrincipal,
-    note: "Gratis para siempre con 1 bodega · App para Android",
+    note: "App para Android. Sin tarjeta.",
   },
 
   footer: {

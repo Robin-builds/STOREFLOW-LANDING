@@ -13,11 +13,11 @@ export function FinalCta() {
   const { finalCta } = landing;
 
   return (
-    <section data-section="final" aria-labelledby="cta-final-title" className="bg-canvas py-section">
+    <section data-section="final" aria-labelledby="cta-final-title" className="bg-canvas py-[22px] sm:py-section">
       <Container>
         <div
           data-theme="dark"
-          className="relative isolate overflow-hidden rounded-[2rem] bg-brand-ink px-6 py-9 text-center sm:px-12 sm:py-12"
+          className="relative isolate overflow-hidden rounded-[2rem] bg-brand-ink px-4 py-6 text-center sm:px-12 sm:py-12"
         >
           {/* Brillos de marca decorativos: cian arriba, naranja abajo */}
           <div
@@ -31,11 +31,11 @@ export function FinalCta() {
 
           <h2
             id="cta-final-title"
-            className="mx-auto max-w-2xl text-3xl font-extrabold tracking-tight text-fg sm:text-5xl"
+            className="mx-auto max-w-2xl text-2xl font-extrabold tracking-tight text-fg sm:text-5xl"
           >
             {finalCta.title}
           </h2>
-          <div className="mt-6 flex justify-center">
+          <div className="mt-3.5 flex justify-center sm:mt-6">
             <Button href={finalCta.cta.href} size="lg" cta="install">
               {finalCta.cta.label}
             </Button>

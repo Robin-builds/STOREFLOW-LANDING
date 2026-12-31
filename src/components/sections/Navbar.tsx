@@ -5,8 +5,8 @@ import { Logo } from "@/components/ui/Logo";
 
 /**
  * Header fijo y translúcido (.header-glass en globals.css).
- * - Bajo 640px solo caben marca + "Pruébala gratis": "Ingresar" está en el hero y en el pie.
- * - Desde 640px: marca · Ingresar (ghost, secundario) · Pruébala gratis (primario).
+ * - Bajo 640px solo caben marca + "Prueba un mes gratis": "Ingresar" está en el hero y en el pie.
+ * - Desde 640px: marca · Ingresar (ghost, secundario) · Prueba un mes gratis (primario).
  */
 export function Navbar() {
   const { nav, a11y } = landing;

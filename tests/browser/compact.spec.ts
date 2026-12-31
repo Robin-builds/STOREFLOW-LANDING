@@ -11,10 +11,15 @@ for (const [width, height] of [[360, 800], [390, 844], [768, 1024], [1366, 768],
   });
 }
 
-test("SC-002 [006/FR-002] [007/FR-011] máximo 480 palabras con las preguntas cerradas", async ({ page }) => {
+test("[008/FR-016] máximo 600 palabras visibles con las preguntas cerradas", async ({ page }) => {
   await page.goto("/");
-  const words = await page.evaluate(() => document.querySelector("main")!.innerText.trim().split(/\s+/).length);
-  expect(words).toBeLessThanOrEqual(480);
+  const words = await page.evaluate(() => {
+    const main = document.querySelector("main")!;
+    // Los avisos para lector de pantalla no se ven: se quitan antes de contar
+    main.querySelectorAll(".sr-only").forEach((n) => n.remove());
+    return main.innerText.trim().split(/\s+/).length;
+  });
+  expect(words).toBeLessThanOrEqual(600);
 });
 
 for (const width of [390, 1366]) {

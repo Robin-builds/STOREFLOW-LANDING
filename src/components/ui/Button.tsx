@@ -6,12 +6,12 @@ type ButtonProps = {
   variant?: "primary" | "secondary" | "ghost";
   size?: "sm" | "md" | "lg";
   className?: string;
-  /** Marca los botones que revisa scripts/verify-landing.mjs (data-cta) */
-  cta?: "install";
+  /** Marca los botones que revisa las pruebas de tests/browser (data-cta) */
+  cta?: "install" | "founder";
 };
 
 // Jerarquía de acciones (Principio II):
-// primary   = única conversión ("Pruébala gratis"), relleno con el primario del tema.
+// primary   = única conversión ("Prueba un mes gratis"), relleno con el primario del tema.
 // secondary = acciones subordinadas ("Ver cómo funciona"), solo contorno.
 // ghost     = acceso utilitario ("Ingresar"), texto de enlace sin borde ni relleno.
 const variants = {

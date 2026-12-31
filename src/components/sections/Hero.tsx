@@ -18,7 +18,7 @@ export function Hero() {
       aria-labelledby="hero-title"
       className="relative isolate overflow-hidden bg-[linear-gradient(180deg,var(--bg-top),var(--bg-mid)_60%,var(--bg-bottom))]"
     >
-      <Container className="grid items-center gap-8 pt-8 pb-8 sm:pt-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10 lg:pt-12 lg:pb-12">
+      <Container className="grid items-center gap-5 pt-4 pb-5 sm:gap-8 sm:pb-8 sm:pt-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10 lg:pt-12 lg:pb-12">
         <div className="max-w-2xl">
           <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-sm font-medium text-fg-2">
             <span aria-hidden="true" className="size-1.5 rounded-full bg-ok" />
@@ -27,14 +27,14 @@ export function Hero() {
 
           <h1
             id="hero-title"
-            className="mt-5 text-[2.25rem] leading-[1.08] font-extrabold tracking-tight text-fg sm:text-5xl lg:text-6xl"
+            className="mt-3 text-[1.875rem] leading-[1.08] font-extrabold tracking-tight text-fg sm:mt-5 sm:text-5xl lg:text-6xl"
           >
             {hero.title}
           </h1>
 
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-fg-2 sm:text-xl">{hero.subtitle}</p>
+          <p className="mt-3 max-w-xl text-base leading-[1.45] text-fg-2 sm:mt-5 sm:text-xl sm:leading-relaxed">{hero.subtitle}</p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="mt-4 flex flex-col gap-2 sm:mt-8 sm:gap-3 sm:flex-row sm:items-center">
             <Button href={hero.primary.href} size="lg" cta="install">
               {hero.primary.label}
               <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" className="size-5">
@@ -50,7 +50,7 @@ export function Hero() {
             </Button>
           </div>
 
-          <p data-hero-note="" className="mt-4 text-sm text-fg-3">{hero.note}</p>
+          <p data-hero-note="" className="mt-2.5 text-sm text-fg-3 sm:mt-4">{hero.note}</p>
 
           {/* Acceso para usuarios existentes: utilitario, bajo los CTA (FR-010) */}
           <p className="mt-2 text-sm text-fg-3">

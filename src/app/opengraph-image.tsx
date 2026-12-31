@@ -60,7 +60,7 @@ export default function OpengraphImage() {
         <div style={{ fontSize: 72, fontWeight: 800, color: "#F5F5F5", lineHeight: 1.1, maxWidth: 1000 }}>
           {landing.hero.title}
         </div>
-        <div style={{ fontSize: 32, color: "#9CA3AF" }}>{landing.hero.note}</div>
+        <div style={{ fontSize: 32, color: "#9CA3AF" }}>{landing.finalCta.note}</div>
       </div>
     ),
     size,
