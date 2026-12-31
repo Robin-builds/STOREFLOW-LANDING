@@ -24,9 +24,9 @@ Versión corta (principio IV, Simplicidad). Rutas relativas a la raíz del repo.
 
 ## Publicación
 
-- [ ] T010 **PERMISO** Commit, subir la rama y comprobar que la vista previa muestra la nueva y `conoce.almaceo.cl` la actual
-- [ ] T011 **OWNER** Revisar la vista previa en el celular, confirmar los 4 rubros nuevos y corregir la ficha de Google Play (P-2) y el enlace de almaceo.cl (P-1)
-- [ ] T012 **PERMISO** Fusionar a `main`, subir y comprobar que los botones abren la ficha y que la dirección antigua redirige
+- [x] T010 **PERMISO** Commit, subir la rama y comprobar que la vista previa muestra la nueva y `conoce.almaceo.cl` la actual
+- [x] T011 **OWNER** Revisar la vista previa en el celular, confirmar los 4 rubros nuevos y corregir la ficha de Google Play (P-2) y el enlace de almaceo.cl (P-1)
+- [x] T012 **PERMISO** Fusionar a `main`, subir y comprobar que los botones abren la ficha y que la dirección antigua redirige
 
 ## Orden
 

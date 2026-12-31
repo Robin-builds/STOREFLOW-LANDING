@@ -89,3 +89,10 @@ Aprobada por el owner.
 - **FR-019**: El botón del encabezado MUST ir en una sola línea a 360 px.
 
 - **FR-020**: Cada rubro MUST contar su situación en una historia corta de al menos 4 líneas en celular, en tono entretenido, con funciones del plan gratis.
+
+## Publicación (2026-12-31)
+
+- Landing publicada en `conoce.almaceo.cl` (`1e11b67`), aprobada por el owner.
+- P-1 resuelta: almaceo.cl abre la ficha `cl.almaceo.app` (repo del sitio, `0cc5bd4`).
+- P-2: "proveedores" quitado de la ficha de Google Play, en revisión de Google.
+- Vuelta atrás: tag `landing-v1`.
