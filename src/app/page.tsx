@@ -32,8 +32,8 @@ export default function Home() {
         <Attributes />
         <HowItWorks />
         <MonthPlan />
-        <UseCases />
         <Founder />
+        <UseCases />
         <Testimonials />
         <Faq />
         <FinalCta />

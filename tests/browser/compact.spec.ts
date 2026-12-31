@@ -32,8 +32,8 @@ for (const width of [390, 1366]) {
       const lateral: string[] = [];
       for (const el of document.querySelectorAll<HTMLElement>("body *")) {
         if (el.scrollWidth > el.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(el).overflowX)) lateral.push(el.className);
-        // Preguntas y recorrido pueden ocultar; .sr-only son avisos para lector de pantalla
-        if (el.closest("details, [data-carousel], .sr-only, script, style, noscript")) continue;
+        // Preguntas, rubros y recorrido pueden ocultar; .sr-only son avisos para lector de pantalla
+        if (el.closest("details, [data-tabs], [data-carousel], .sr-only, script, style, noscript")) continue;
         const own = [...el.childNodes].filter((n) => n.nodeType === Node.TEXT_NODE).map((n) => n.textContent).join("").trim();
         if (!own) continue;
         if (el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) visible.add(own);

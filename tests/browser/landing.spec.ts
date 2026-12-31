@@ -32,14 +32,14 @@ test("[FR-001] [FR-002] a 360×800 se lee qué es y se ve el botón, sin desliza
 test("[FR-003] [FR-005] las secciones van en orden y la prueba no tiene campos ni botones", async ({ page }) => {
   await page.goto("/");
   const order = await page.locator("[data-section]").evaluateAll((els) => els.map((e) => e.getAttribute("data-section")));
-  expect(order).toEqual(["header", "hero", "try", "problems", "attributes", "how", "month", "usecases", "founder", "faq", "final", "footer"]);
+  expect(order).toEqual(["header", "hero", "try", "problems", "attributes", "how", "month", "founder", "usecases", "faq", "final", "footer"]);
   await expect(page.locator(`${section("try")} :is(input, button, a)`)).toHaveCount(0);
 });
 
 test("[FR-003] [FR-005] [FR-006] [FR-010] [FR-012] los textos son los del contrato", async ({ page }) => {
   await page.goto("/");
   expect(await texts(page, `${section("hero")} [data-hero-note]`)).toEqual(["Sin tarjeta. Después sigues gratis con 1 bodega."]);
-  expect(await texts(page, `${section("try")} h2, ${section("try")} li, ${section("try")} ol + p`)).toEqual([
+  expect(await texts(page, `${section("try")} h2, ${section("try")} li p, ${section("try")} p.font-bold`)).toEqual([
     "¿Tienes claro tu stock? Haz la prueba",
     "Elige un producto que vendas harto.",
     "Anota cuántos crees que quedan.",
@@ -55,7 +55,7 @@ test("[FR-003] [FR-005] [FR-006] [FR-010] [FR-012] los textos son los del contra
     "Falta mercadería. Nadie recuerda cuándo salió ni por qué.",
     "Qué pasó. Cada salida queda con fecha y motivo.",
   ]);
-  expect(await texts(page, `${section("attributes")} h2, ${section("attributes")} li > *`)).toEqual([
+  expect(await texts(page, `${section("attributes")} h2, ${section("attributes")} li h3, ${section("attributes")} li p`)).toEqual([
     "Hecha para trabajar en bodega",
     "Funciona sin internet", "Se respalda cuando vuelve la señal.",
     "Escanea a oscuras", "El lector de códigos tiene linterna.",
@@ -83,20 +83,18 @@ test("[FR-003] [FR-005] [FR-006] [FR-010] [FR-012] los textos son los del contra
   ]);
 });
 
-test("[FR-021] 10 rubros, cada uno con su situación y lo que se hace", async ({ page }) => {
+test("[FR-021] [009/FR-020] 9 rubros, cada uno con su situación y su historia", async ({ page }) => {
   await page.goto("/");
-  expect(await texts(page, `${section("usecases")} li > *`)).toEqual([
-    "Minimarket", "Repones productos todos los días.", "Revisa qué reponer antes de hacer el pedido.",
-    "Ferretería", "Cientos de códigos en la lista.", "Escanea el código en vez de buscar entre nombres parecidos.",
-    "Distribuidora", "Despachos que salen todo el día.", "Cada despacho queda anotado con su fecha y su motivo.",
-    "Bodega", "El celular pierde señal adentro.", "Registra al fondo de la bodega, aunque no llegue la señal.",
-    "Tienda de ropa", "Un modelo en muchas tallas.", "Crea características como talla y color, y mira cuánto queda.",
-    "Repuestos", "Piezas casi iguales entre sí.", "Busca por código o escanéalo, y responde si queda.",
-    "Pastelería", "Se acaba la harina a medio pedido.", "Pon un mínimo a tus insumos y repón antes de quedar corto.",
-    "Verdulería", "Llegan cajas y sacos cada día.", "Anota lo que entra y lo que sale, también la merma.",
-    "Heladería", "En verano un sabor vuela.", "Anota los envases por sabor y mira cuál reponer.",
-    "Comida al paso", "Falta pan justo en la hora punta.", "Antes de abrir, mira qué quedó bajo el mínimo.",
+  expect(await texts(page, "[data-rubro] h3, [data-rubro] [data-situation]")).toEqual([
+    "Minimarket", "Repones productos todos los días.", "Ferretería", "Cientos de códigos en la lista.",
+    "Distribuidora", "Despachos que salen todo el día.", "Bodega", "El celular pierde señal adentro.",
+    "Tienda de ropa", "Un modelo en muchas tallas.", "Repuestos", "Piezas casi iguales entre sí.",
+    "Pastelería", "Se acaba la harina a medio pedido.", "Verdulería", "Llegan cajas y sacos cada día.",
+    "Heladería", "En verano un sabor vuela.",
   ]);
+  const stories = await texts(page, "[data-rubro] p:not([data-situation])");
+  expect(stories).toHaveLength(9);
+  for (const story of stories) expect(story.length).toBeGreaterThan(180);
 });
 
 test("[FR-011] 7 preguntas, con la del mes gratis y sin la del lector", async ({ page }) => {
@@ -154,4 +152,116 @@ test("[FR-019] la dirección antigua redirige a la nueva", async ({ baseURL }) =
   });
   expect(status).toBe(308);
   expect(location).toBe("https://conoce.almaceo.cl/ruta?x=1");
+});
+
+// Spec 009: marca, prueba animada, tarjetas completas y realce de Fundador
+
+test("[009/FR-001] Almaceo lleva en la bajada los colores de su logo, en ambos temas", async ({ page }) => {
+  for (const colorScheme of ["light", "dark"] as const) {
+    await page.emulateMedia({ colorScheme });
+    await page.goto("/");
+    const color = (selector: string) => page.locator(selector).first().evaluate((el) => getComputedStyle(el).color);
+    const logo = `${section("header")} a span[aria-hidden="true"] > span`;
+    expect(await color('[data-brand="first"]')).toBe(await color(`${logo}:nth-child(1)`));
+    expect(await color('[data-brand="second"]')).toBe(await color(`${logo}:nth-child(2)`));
+  }
+});
+
+test("[009/FR-002] [009/FR-003] a 360 px la prueba se activa sola al llegar", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto("/");
+  const list = page.locator(`${section("try")} ol`);
+  await expect(list).not.toHaveAttribute("data-seen", /.*/);
+  await list.scrollIntoViewIfNeeded();
+  await expect(list).toHaveAttribute("data-seen", "true");
+  await expect(list.locator(".try-art").last()).toHaveCSS("animation-name", "try-pop");
+});
+
+test("[009/FR-003] con mouse cada paso reacciona", async ({ page }) => {
+  await page.goto("/");
+  const step = page.locator(".try-card").nth(1);
+  await step.hover();
+  await expect(step.locator(".try-art")).toHaveCSS("animation-name", "try-shake");
+});
+
+test("[009/FR-004] [009/FR-005] con movimiento reducido nada se mueve y no hay controles", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.locator(`${section("try")} ol`).scrollIntoViewIfNeeded();
+  await page.locator(".try-card").first().hover();
+  for (const art of await page.locator(".try-art").all()) await expect(art).toHaveCSS("animation-name", "none");
+  await expect(page.locator(`${section("try")} :is(input, button, a)`)).toHaveCount(0);
+});
+
+test("[009/FR-006] la tarjeta de dolor reacciona completa desde arriba", async ({ page }) => {
+  await page.goto("/");
+  const card = page.locator(`${section("problems")} li`).first();
+  const background = (part: string) => card.locator(`[${part}]`).evaluate((el) => getComputedStyle(el).backgroundColor);
+  const rest = [await background("data-pain"), await background("data-result")];
+  await card.locator("[data-pain]").hover();
+  await expect.poll(() => background("data-pain")).not.toBe(rest[0]);
+  await expect.poll(() => background("data-result")).not.toBe(rest[1]);
+});
+
+test("[009/FR-007] a 1366 px los rubros forman 3 filas de 3", async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.goto("/");
+  const tops = await page.locator(`${section("usecases")} li`).evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+  expect(tops).toHaveLength(9);
+  expect([...new Set(tops)].map((top) => tops.filter((t) => t === top).length)).toEqual([3, 3, 3]);
+});
+
+test("[009/FR-009] el botón de Fundador sigue siendo secundario", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator('[data-cta="founder"]')).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+});
+
+test("[009/FR-011] el punto de la etiqueta alerta: en bucle, y rojo sin movimiento", async ({ page }) => {
+  const dot = page.locator(".alert-dot");
+  await page.goto("/");
+  await expect(dot).toHaveCSS("animation-name", "alert-dot");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(dot).toHaveCSS("animation-name", "none");
+  await expect(dot).toHaveCSS("background-color", /rgb\((239, 68, 68|220, 38, 38)\)/);
+});
+
+test("[009/FR-012] [009/FR-013] [009/FR-014] a 360 px las tarjetas se animan al verse", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto("/");
+  for (const card of [".pain-card", ".art-card"]) {
+    const first = page.locator(card).first();
+    await first.scrollIntoViewIfNeeded();
+    await expect(first).toHaveAttribute("data-seen", "true");
+  }
+  await expect(page.locator(".pain-card .result-row").first()).toHaveCSS("animation-name", "light-up");
+  await expect(page.locator(".art-card .art")).toHaveCount(4);
+});
+
+test("[009/FR-016] al tocar un rubro se muestra solo su texto", async ({ page }) => {
+  await page.goto("/");
+  const picker = page.locator("[data-tabs]");
+  await expect(picker.locator("button svg")).toHaveCount(9);
+  await expect(picker.locator("[data-rubro]:visible")).toHaveCount(1);
+  await picker.getByRole("button", { name: "Heladería" }).click();
+  // Ningún rubro pasa las 600 palabras ni las 7 pantallas a 360 px
+  await page.setViewportSize({ width: 360, height: 800 });
+  for (const button of await picker.locator("button").all()) {
+    await button.click();
+    const { words, screens } = await page.evaluate(() => ({
+      words: document.querySelector("main")!.innerText.trim().split(/\s+/).length,
+      screens: document.documentElement.scrollHeight / innerHeight,
+    }));
+    expect(words).toBeLessThanOrEqual(600);
+    expect(screens).toBeLessThanOrEqual(7);
+  }
+  await picker.getByRole("button", { name: "Heladería" }).click();
+  await expect(picker.locator("[data-rubro]:visible p").last()).toContainText("pero hay pistacho");
+});
+
+test("[009/FR-017] [009/FR-019] dolores sin íconos y el botón del encabezado en una línea", async ({ page }) => {
+  await page.setViewportSize({ width: 345, height: 800 });
+  await page.goto("/");
+  await expect(page.locator(`${section("problems")} li svg`)).toHaveCount(0);
+  const box = await page.locator(`${section("header")} [data-cta="install"]`).boundingBox();
+  expect(box!.height).toBeLessThanOrEqual(46);
 });

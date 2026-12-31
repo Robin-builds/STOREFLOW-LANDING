@@ -6,6 +6,71 @@ import type { IconName } from "@/content/landing";
  * Son decorativos: el texto vecino ya comunica el significado, por eso aria-hidden.
  */
 const paths: Record<IconName, React.ReactNode> = {
+  box: (
+    <>
+      <path d="M21 8 12 3 3 8v8l9 5 9-5V8Z" />
+      <path d="M3 8l9 5 9-5M12 13v8" />
+    </>
+  ),
+  check: (
+    <>
+      <path d="m5 12.5 4.5 4.5L19 7.5" />
+    </>
+  ),
+  user: (
+    <>
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4.5 21a7.5 7.5 0 0 1 15 0" />
+    </>
+  ),
+  store: (
+    <>
+      <path d="M4 10v10h16V10M3 10l2-6h14l2 6H3Z" />
+      <path d="M10 20v-6h4v6" />
+    </>
+  ),
+  wrench: (
+    <>
+      <path d="M14.5 6.5a4 4 0 0 0 5 5L11 20a2.5 2.5 0 0 1-3.5-3.5L16 8a4 4 0 0 0-1.5-5 4.5 4.5 0 0 0-5 6L3 15.5" />
+    </>
+  ),
+  truck: (
+    <>
+      <path d="M2 6h12v11H2zM14 10h4.5L22 13.5V17h-8" />
+      <circle cx="6.5" cy="18" r="2" />
+      <circle cx="17.5" cy="18" r="2" />
+    </>
+  ),
+  shirt: (
+    <>
+      <path d="M8 3 3 6l2 5 2-1v11h10V10l2 1 2-5-5-3a4 4 0 0 1-8 0Z" />
+    </>
+  ),
+  gear: (
+    <>
+      <circle cx="12" cy="12" r="3" />
+      <circle cx="12" cy="12" r="7" />
+      <path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" />
+    </>
+  ),
+  cake: (
+    <>
+      <path d="M4 21V12h16v9M2 21h20" />
+      <path d="M4 16c2 2 4-2 8 0s6 0 8 0M12 12V8M12 4v1" />
+    </>
+  ),
+  leaf: (
+    <>
+      <path d="M5 19C3 10 9 4 20 4c0 11-6 17-15 15Z" />
+      <path d="M5 19c3-6 7-9 11-11" />
+    </>
+  ),
+  icecream: (
+    <>
+      <path d="M7 11a5 5 0 1 1 10 0Z" />
+      <path d="m7.5 11 4.5 11 4.5-11" />
+    </>
+  ),
   warehouse: (
     <>
       <path d="M3 21V9l9-5 9 5v12" />

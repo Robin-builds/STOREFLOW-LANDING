@@ -19,7 +19,21 @@ export type IconName =
   | "alert"
   | "offline"
   | "users"
-  | "trend-down";
+  | "trend-down"
+  | "box"
+  | "check"
+  | "user"
+  | "store"
+  | "wrench"
+  | "truck"
+  | "shirt"
+  | "gear"
+  | "cake"
+  | "leaf"
+  | "icecream";
+
+/** Escena decorativa de cada atributo de bodega */
+export type ArtName = "offline" | "dark" | "team" | "scan";
 
 export type Cta = { label: string; href: string };
 export type Item = { icon: IconName; title: string; description: string };
@@ -183,10 +197,11 @@ export const landing = {
   // Prueba que se hace con lápiz y papel: sin campos ni botones (spec 008, FR-003)
   tryIt: {
     title: "¿Tienes claro tu stock? Haz la prueba",
+    // figure: dibujo del paso (lo que crees y lo que cuentas); sin figure se muestra una caja
     steps: [
-      "Elige un producto que vendas harto.",
-      "Anota cuántos crees que quedan.",
-      "Ahora anda a contarlos.",
+      { text: "Elige un producto que vendas harto." },
+      { text: "Anota cuántos crees que quedan.", figure: "12?" },
+      { text: "Ahora anda a contarlos.", figure: "9" },
     ],
     punch: "¿No calzó? Imagina el resto.",
   },
@@ -239,14 +254,15 @@ export const landing = {
   attributes: {
     title: "Hecha para trabajar en bodega",
     items: [
-      { title: "Funciona sin internet", description: "Se respalda cuando vuelve la señal." },
-      { title: "Escanea a oscuras", description: "El lector de códigos tiene linterna." },
+      { art: "offline", title: "Funciona sin internet", description: "Se respalda cuando vuelve la señal." },
+      { art: "dark", title: "Escanea a oscuras", description: "El lector de códigos tiene linterna." },
       {
+        art: "team",
         title: "Suma a tu equipo",
         description: "Tus operadores registran, tú ves todo lo que entra y sale. Gratis para 2 usuarios.",
       },
-      { title: "Tu celular es el lector", description: "Lee códigos de barras y QR." },
-    ],
+      { art: "scan", title: "Tu celular es el lector", description: "Lee códigos de barras y QR." },
+    ] satisfies { art: ArtName; title: string; description: string }[],
   },
 
   howItWorks: {
@@ -279,65 +295,68 @@ export const landing = {
     items: [
       {
         pillar: 2,
+        icon: "store",
         title: "Minimarket",
         situation: "Repones productos todos los días.",
-        description: "Revisa qué reponer antes de hacer el pedido.",
+        description: "Son las 8 de la tarde, llega tu cliente fiel por aceite y la repisa está pelada. “Si ayer quedaban”, dices tú. No quedaban. Con un mínimo puesto en cada producto, antes de llamar al proveedor miras qué está por debajo y pides eso, no lo que te tinca.",
       },
       {
         pillar: 1,
+        icon: "wrench",
         title: "Ferretería",
         situation: "Cientos de códigos en la lista.",
-        description: "Escanea el código en vez de buscar entre nombres parecidos.",
+        description: "“¿Tienes el perno de 8?” Hay de 8 por 20, de 8 por 30 y uno que nadie sabe qué es. Mientras revisas cajón por cajón, el maestro mira el reloj. Escaneas el código o lo buscas por nombre, ves cuántos quedan y le respondes antes de que se vaya a la competencia.",
       },
       {
         pillar: 3,
+        icon: "truck",
         title: "Distribuidora",
         situation: "Despachos que salen todo el día.",
-        description: "Cada despacho queda anotado con su fecha y su motivo.",
+        description: "Salió el camión, después la camioneta y después “un favorcito” para el local de la esquina. A fin de día faltan cajas y todos miran al techo. Si cada salida se anota al momento, queda con su fecha y su motivo, y la conversación se acaba rapidito.",
       },
       {
         pillar: 1,
+        icon: "warehouse",
         title: "Bodega",
         situation: "El celular pierde señal adentro.",
-        description: "Registra al fondo de la bodega, aunque no llegue la señal.",
+        description: "Al fondo de la bodega la señal llega igual que el verano en julio: nunca. Antes anotabas en un cartón para pasarlo después, y el cartón desaparecía. Ahora registras ahí mismo, sin internet; el celular lo guarda y lo respalda cuando vuelve la señal.",
       },
       {
         pillar: 1,
+        icon: "shirt",
         title: "Tienda de ropa",
         situation: "Un modelo en muchas tallas.",
-        description: "Crea características como talla y color, y mira cuánto queda.",
+        description: "Te piden la polera negra en talla M. Hay negras en S, negras en XL y una M que resultó ser azul marino. Con características como talla y color, buscas el modelo y ves cuál queda, sin dar vuelta la bodega mientras tu clienta mira la puerta.",
       },
       {
         pillar: 1,
+        icon: "gear",
         title: "Repuestos",
         situation: "Piezas casi iguales entre sí.",
-        description: "Busca por código o escanéalo, y responde si queda.",
+        description: "Dos filtros idénticos, misma caja, mismo color, y solo uno le sirve a ese auto. Confiar en la memoria es jugar a la ruleta. Escaneas el código, confirmas que es el correcto y ves si queda, así nadie vuelve a la tarde a devolverlo con cara larga.",
       },
       {
         pillar: 2,
+        icon: "cake",
         title: "Pastelería",
         situation: "Se acaba la harina a medio pedido.",
-        description: "Pon un mínimo a tus insumos y repón antes de quedar corto.",
+        description: "Tienes una torta de tres pisos a medio armar y la harina decide terminarse justo ahí. Corres al almacén con el delantal puesto. Si pones un mínimo a tus insumos, lo ves venir: revisas en la mañana, repones a tiempo y el cumpleaños tiene torta.",
       },
       {
         pillar: 3,
+        icon: "leaf",
         title: "Verdulería",
         situation: "Llegan cajas y sacos cada día.",
-        description: "Anota lo que entra y lo que sale, también la merma.",
+        description: "Llegan sacos de papas, cajas de tomates y la palta, que dura lo que quiere. Al final del día no sabes si vendiste o se echó a perder. Anotas lo que entra, lo que sale y también la merma con su motivo, y descubres por dónde se te va la plata.",
       },
       {
         pillar: 1,
+        icon: "icecream",
         title: "Heladería",
         situation: "En verano un sabor vuela.",
-        description: "Anota los envases por sabor y mira cuál reponer.",
+        description: "Primer día de 30 grados y toda la comuna quiere frutilla. Te queda pistacho para tres inviernos y de frutilla, el puro cartel. Anotas los envases de cada sabor, ves cuál va bajando y repones antes de tener que decir “pero hay pistacho”.",
       },
-      {
-        pillar: 2,
-        title: "Comida al paso",
-        situation: "Falta pan justo en la hora punta.",
-        description: "Antes de abrir, mira qué quedó bajo el mínimo.",
-      },
-    ] satisfies (Omit<Item, "icon"> & { pillar: 1 | 2 | 3; situation: string })[],
+    ] satisfies (Item & { pillar: 1 | 2 | 3; situation: string })[],
   },
 
   // Mes de prueba de Standard. El panel web usa planillas CSV: no prometer que se sube un Excel (Principio I)

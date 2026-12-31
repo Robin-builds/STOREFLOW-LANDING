@@ -9,7 +9,10 @@ import { PhoneMockup } from "./PhoneMockup";
  * Fondo: gradiente de la app (bg-top → bg-mid → bg-bottom) con brillo cian tras el teléfono.
  */
 export function Hero() {
-  const { hero, a11y } = landing;
+  const { hero, a11y, brand } = landing;
+  // El nombre que abre la bajada se pinta con los colores del logo, sin cambiar el texto (spec 009)
+  const { first, accessibleName } = brand.wordmark;
+  const rest = hero.subtitle.slice(accessibleName.length);
 
   return (
     <section
@@ -21,7 +24,7 @@ export function Hero() {
       <Container className="grid items-center gap-5 pt-4 pb-5 sm:gap-8 sm:pb-8 sm:pt-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10 lg:pt-12 lg:pb-12">
         <div className="max-w-2xl">
           <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-sm font-medium text-fg-2">
-            <span aria-hidden="true" className="size-1.5 rounded-full bg-ok" />
+            <span aria-hidden="true" className="alert-dot size-2.5 rounded-full" />
             {hero.eyebrow}
           </p>
 
@@ -32,7 +35,13 @@ export function Hero() {
             {hero.title}
           </h1>
 
-          <p className="mt-3 max-w-xl text-base leading-[1.45] text-fg-2 sm:mt-5 sm:text-xl sm:leading-relaxed">{hero.subtitle}</p>
+          <p className="mt-3 max-w-xl text-base leading-[1.45] text-fg-2 sm:mt-5 sm:text-xl sm:leading-relaxed">
+            <span className="font-bold">
+              <span data-brand="first" className="text-wordmark-store">{accessibleName.slice(0, first.length)}</span>
+              <span data-brand="second" className="text-wordmark-ceo">{accessibleName.slice(first.length)}</span>
+            </span>
+            {rest}
+          </p>
 
           <div className="mt-4 flex flex-col gap-2 sm:mt-8 sm:gap-3 sm:flex-row sm:items-center">
             <Button href={hero.primary.href} size="lg" cta="install">

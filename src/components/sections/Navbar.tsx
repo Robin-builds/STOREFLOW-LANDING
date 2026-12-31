@@ -24,7 +24,7 @@ export function Navbar() {
               {nav.login.label}
             </Button>
           </div>
-          <Button href={nav.cta.href} size="sm" cta="install">
+          <Button href={nav.cta.href} size="sm" cta="install" className="whitespace-nowrap max-sm:px-3">
             {nav.cta.label}
           </Button>
         </div>

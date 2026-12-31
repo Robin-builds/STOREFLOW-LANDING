@@ -144,6 +144,12 @@
 
   body {
     @apply bg-canvas font-sans text-fg antialiased;
+    /* Sobre el texto se mantiene la flecha, no la barra de escritura; enlaces y botones usan la mano */
+    cursor: default;
+  }
+
+  summary {
+    cursor: pointer;
   }
 
   /* Foco visible y consistente en ambos temas (≥ 5:1 contra el fondo) */
@@ -349,5 +355,228 @@ details[open] .faq-toggle {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/*
+ * "Haz la prueba" (spec 009): al verse la lista, los 3 dibujos saltan en orden (producto, lo que
+ * crees, lo que cuentas); con mouse, cada uno vuelve a moverse. Con movimiento reducido, quietos.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  ol[data-seen] .try-art {
+    animation: try-pop 600ms ease-out both;
+  }
+  ol[data-seen] li:nth-child(2) .try-art {
+    animation-delay: 500ms;
+  }
+  ol[data-seen] li:nth-child(3) .try-art {
+    animation-delay: 1000ms;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  ol .try-card:hover .try-art {
+    animation: try-shake 500ms ease-in-out;
+    animation-delay: 0ms;
+  }
+  .try-card.card-hover:hover {
+    translate: 0 -3px;
+  }
+}
+@keyframes try-pop {
+  40% {
+    scale: 1.12;
+    rotate: -8deg;
+  }
+  70% {
+    scale: 0.95;
+    rotate: 4deg;
+  }
+}
+@keyframes try-shake {
+  25% {
+    rotate: -12deg;
+    scale: 1.15;
+  }
+  60% {
+    rotate: 10deg;
+    scale: 1.15;
+  }
+}
+
+/*
+ * ---------- Segunda ronda de la spec 009 ----------
+ * Punto de alerta, tarjetas de dolor, escenas de bodega, rubros y botones. En celular todo parte
+ * al verse (data-seen); con mouse se repite al pasar por encima.
+ */
+
+/* El punto pasa de verde (todo bien) a rojo (alerta), con una onda que llama la atención */
+.alert-dot {
+  background-color: var(--danger);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pain-card:hover [data-pain] {
+    background-color: color-mix(in srgb, var(--danger) 18%, transparent);
+  }
+  .pain-card:hover .result-row {
+    background-color: color-mix(in srgb, var(--primary) 22%, transparent);
+  }
+}
+.pain-card [data-pain],
+.result-row {
+  transition: background-color 300ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .alert-dot {
+    animation: alert-dot 3.5s ease-in-out infinite;
+  }
+
+  [data-seen] .result-row {
+    animation: light-up 900ms ease-out 900ms;
+  }
+
+  .rubro-detail {
+    animation: rise 300ms ease-out;
+  }
+
+  [data-seen] .art-signal {
+    animation: blink 700ms steps(2, jump-none) 3;
+  }
+  [data-seen] .art-check {
+    animation: pop 600ms ease-out 1.6s both;
+  }
+  [data-seen] .art-mate {
+    animation: join 500ms ease-out both;
+  }
+  [data-seen] .art-mate:nth-child(2) {
+    animation-delay: 300ms;
+  }
+  [data-seen] .art-mate:nth-child(3) {
+    animation-delay: 600ms;
+  }
+  .art-light {
+    translate: -50% 0;
+  }
+  [data-seen] .art-light {
+    animation: sweep 3s ease-in-out infinite;
+  }
+  [data-seen] .art-beam {
+    animation: beam 1.8s ease-in-out infinite;
+  }
+
+  [data-cta] svg {
+    transition: translate 200ms ease-out;
+  }
+  [data-cta] {
+    transition-property: translate, box-shadow, background-color, border-color, color;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .rubro:hover .rubro-icon {
+    animation: shake 500ms ease-in-out;
+  }
+  .art-card .art {
+    transition: filter 200ms;
+  }
+  .art-card:hover .art {
+    filter: brightness(1.25);
+  }
+  .art-card:hover .art-mate {
+    animation: hop 500ms ease-in-out infinite alternate;
+  }
+  .art-card:hover .art-signal,
+  .art-card:hover .art-check {
+    animation: pop 600ms ease-out;
+  }
+  [data-cta]:hover {
+    translate: 0 -2px;
+  }
+  [data-cta]:hover svg {
+    translate: 4px 0;
+  }
+}
+
+@keyframes alert-dot {
+  0%,
+  30% {
+    background-color: var(--ok);
+    box-shadow: 0 0 0 0 transparent;
+  }
+  45%,
+  90% {
+    background-color: var(--danger);
+  }
+  50% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--danger) 70%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 8px transparent;
+  }
+}
+@keyframes shake {
+  25% {
+    rotate: -14deg;
+    scale: 1.15;
+  }
+  60% {
+    rotate: 12deg;
+    scale: 1.15;
+  }
+}
+@keyframes pop {
+  0% {
+    scale: 0.4;
+    opacity: 0;
+  }
+  60% {
+    scale: 1.25;
+    opacity: 1;
+  }
+}
+@keyframes light-up {
+  50% {
+    background-color: color-mix(in srgb, var(--primary) 35%, transparent);
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+@keyframes join {
+  from {
+    opacity: 0;
+    translate: 14px 0;
+  }
+}
+@keyframes hop {
+  to {
+    translate: 0 -5px;
+  }
+}
+@keyframes sweep {
+  0%,
+  100% {
+    translate: -130% 0;
+  }
+  50% {
+    translate: 30% 0;
+  }
+}
+@keyframes beam {
+  0%,
+  100% {
+    translate: 0 -16px;
+  }
+  50% {
+    translate: 0 16px;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 6px;
   }
 }

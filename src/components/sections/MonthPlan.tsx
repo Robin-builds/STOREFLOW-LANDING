@@ -8,8 +8,8 @@ export function MonthPlan() {
 
   return (
     <Section section="month" titleId="mes-title" title={month.title} tone="surface">
-      <div className="mx-auto max-w-xl rounded-card border border-line bg-surface-2 p-3.5 sm:p-8">
-        <ul className="list-disc space-y-1 pl-5 text-[15px] leading-snug text-fg sm:space-y-2 sm:text-lg">
+      <div className="mx-auto max-w-xl text-center">
+        <ul className="mx-auto w-fit list-disc space-y-1 pl-5 text-left text-[15px] leading-snug text-fg sm:space-y-2 sm:text-lg">
           {month.items.map((item) => (
             <li key={item}>{item}</li>
           ))}
